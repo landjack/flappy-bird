@@ -4,7 +4,9 @@
 
 ## 在线试玩
 
-直接用浏览器打开 `flappy_bird.html` 即可（无需构建、无需服务器）。
+手机或电脑浏览器直接打开：**https://landjack.github.io/flappy-bird/**
+
+本地则直接用浏览器打开 `flappy_bird.html`（或与它一致的 `index.html`）即可，无需构建、无需服务器。
 
 - 点击 / 触摸 / 按 `Space`、`↑`、`W` 拍翅
 - 开局可选 **广州 / 深圳** 两张地图，各自拥有独立配色与地标天际线：
@@ -19,6 +21,7 @@
 
 ```
 flappy_bird.html            浏览器可玩的单文件版本（内联 CSS / Canvas / JS）
+index.html                  flappy_bird.html 的副本，作为 GitHub Pages 默认入口
 wechat-minigame/            微信小游戏工程（可导入微信开发者工具）
   ├─ game.js                游戏逻辑与 Canvas 界面（单文件）
   ├─ game.json              竖屏配置
