@@ -1,12 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b2f3a">
-<title>Flappy Bird — 城市漫游</title>
+<title>飞翔小鸟 — 城市漫游</title>
 <style>
-  :root { color-scheme: dark; }
+  :root {
+    color-scheme: dark;
+    --font-ui: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Source Han Sans SC", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+    --font-display: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Source Han Sans SC", "Arial Black", "Segoe UI Black", Impact, sans-serif;
+  }
   *, *::before, *::after { box-sizing: border-box; }
   html, body { height: 100%; }
   body {
@@ -20,7 +24,7 @@
       radial-gradient(1000px 620px at 50% -10%, rgba(89, 196, 222, .34), transparent 62%),
       radial-gradient(800px 500px at 85% 100%, rgba(255, 196, 66, .13), transparent 60%),
       linear-gradient(160deg, #0f3f4d 0%, #0a2c37 55%, #08242e 100%);
-    font-family: "Trebuchet MS", "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-family: var(--font-ui);
     color: #fff;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
@@ -111,7 +115,7 @@
     padding-top: calc(var(--s) * 1px);
   }
   .best-pill strong {
-    font-family: "Arial Black", "Segoe UI Black", "Segoe UI", Impact, sans-serif;
+    font-family: var(--font-display);
     font-weight: 900;
     font-size: calc(var(--s) * 17px);
     line-height: 1;
@@ -175,7 +179,7 @@
   /* Start screen */
   .start-overlay .hero {
     position: absolute;
-    top: calc(var(--s) * 82px);
+    top: calc(var(--s) * 74px);
     left: 0;
     right: 0;
     text-align: center;
@@ -194,10 +198,9 @@
     background: rgba(8, 41, 53, .48);
     border: calc(var(--s) * 1.5px) solid rgba(255, 255, 255, .26);
     color: #f2fdff;
-    font-size: calc(var(--s) * 10.5px);
-    font-weight: 800;
-    letter-spacing: .14em;
-    text-transform: uppercase;
+    font-size: calc(var(--s) * 11px);
+    font-weight: 700;
+    letter-spacing: .12em;
     line-height: 1;
     -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
@@ -211,14 +214,13 @@
     box-shadow: 0 0 0 calc(var(--s) * 3px) rgba(255, 210, 63, .22);
   }
   .title {
-    margin: calc(var(--s) * 14px) 0 0;
-    font-family: "Arial Black", "Segoe UI Black", "Segoe UI", Impact, sans-serif;
+    margin: calc(var(--s) * 10px) 0 0;
+    font-family: var(--font-display);
     font-weight: 900;
-    font-size: calc(var(--s) * 76px);
-    line-height: .86;
-    letter-spacing: -.015em;
-    text-transform: uppercase;
-    -webkit-text-stroke: calc(var(--s) * 6px) #123945;
+    font-size: calc(var(--s) * 68px);
+    line-height: .98;
+    letter-spacing: .04em;
+    -webkit-text-stroke: calc(var(--s) * 5.5px) #123945;
     paint-order: stroke fill;
     text-shadow:
       0 calc(var(--s) * 6px) 0 #0d303b,
@@ -228,14 +230,14 @@
   .title .line-1 { color: #fffdf5; transform: rotate(-2.2deg); }
   .title .line-2 {
     color: #ffd23f;
-    transform: rotate(1.8deg) translateX(calc(var(--s) * 6px));
-    margin-top: calc(var(--s) * -2px);
+    transform: rotate(1.8deg) translateX(calc(var(--s) * 8px));
+    margin-top: calc(var(--s) * -1px);
   }
 
   /* City / map picker */
   .city-picker {
     position: absolute;
-    top: calc(var(--s) * 259px);
+    top: calc(var(--s) * 262px);
     left: 0;
     right: 0;
     text-align: center;
@@ -243,14 +245,15 @@
     opacity: 0;
     transform: translateY(calc(var(--s) * -8px));
     transition: opacity .35s ease .04s, transform .45s cubic-bezier(.2, .9, .3, 1.15) .04s;
-    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Trebuchet MS", sans-serif;
+    font-family: var(--font-ui);
   }
   .start-overlay.show .city-picker { opacity: 1; transform: none; }
   .city-label {
-    margin: 0 0 calc(var(--s) * 5px);
-    font-size: calc(var(--s) * 10px);
+    margin: 0 0 calc(var(--s) * 6px);
+    font-size: calc(var(--s) * 10.5px);
     font-weight: 800;
-    letter-spacing: .18em;
+    letter-spacing: .24em;
+    text-indent: .24em;
     line-height: 1.2;
     color: #fffdf4;
     text-shadow: 0 calc(var(--s) * 1px) calc(var(--s) * 3px) rgba(5, 35, 45, .55);
@@ -274,17 +277,17 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: calc(var(--s) * 6px);
+    gap: calc(var(--s) * 4px);
     height: calc(var(--s) * 34px);
-    padding: 0 calc(var(--s) * 17px);
+    padding: 0 calc(var(--s) * 12px);
     border: 0;
     border-radius: 999px;
     background: transparent;
     color: rgba(255, 253, 244, .9);
     font-family: inherit;
-    font-size: calc(var(--s) * 14.5px);
+    font-size: calc(var(--s) * 14px);
     font-weight: 800;
-    letter-spacing: .08em;
+    letter-spacing: .05em;
     line-height: 1;
     cursor: pointer;
     touch-action: manipulation;
@@ -301,8 +304,8 @@
       inset 0 calc(var(--s) * 1.5px) 0 rgba(255, 255, 255, .6);
   }
   .city-icon {
-    width: calc(var(--s) * 14px);
-    height: calc(var(--s) * 17px);
+    width: calc(var(--s) * 13px);
+    height: calc(var(--s) * 16px);
     flex: 0 0 auto;
     display: block;
     overflow: visible;
@@ -331,7 +334,7 @@
     gap: calc(var(--s) * 10px);
     border: 0;
     cursor: pointer;
-    font-family: "Arial Black", "Segoe UI Black", "Segoe UI", sans-serif;
+    font-family: var(--font-display);
     font-weight: 900;
     text-transform: uppercase;
     letter-spacing: .035em;
@@ -454,12 +457,11 @@
     border: calc(var(--s) * 2.5px) solid #143a43;
     box-shadow: 0 calc(var(--s) * 3px) 0 #b96d00;
     color: #153a43;
-    font-family: "Arial Black", "Segoe UI Black", sans-serif;
+    font-family: var(--font-display);
     font-weight: 900;
     font-size: calc(var(--s) * 12px);
-    letter-spacing: .06em;
+    letter-spacing: .08em;
     line-height: 1.1;
-    text-transform: uppercase;
     white-space: nowrap;
     pointer-events: none;
     opacity: 0;
@@ -494,16 +496,16 @@
 
   .over-kicker {
     margin: calc(var(--s) * 2px) 0 0;
-    font-size: calc(var(--s) * 10.5px);
+    font-size: calc(var(--s) * 11px);
     font-weight: 800;
-    letter-spacing: .17em;
+    letter-spacing: .2em;
+    text-indent: .2em;
     line-height: 1.2;
-    text-transform: uppercase;
     color: #6e8b8c;
   }
   .over-card h2 {
     margin: calc(var(--s) * 4px) 0 0;
-    font-family: "Arial Black", "Segoe UI Black", "Segoe UI", sans-serif;
+    font-family: var(--font-display);
     font-weight: 900;
     font-size: calc(var(--s) * 36px);
     line-height: 1.05;
@@ -530,13 +532,13 @@
   .score-box span {
     font-size: calc(var(--s) * 10px);
     font-weight: 800;
-    letter-spacing: .16em;
-    text-transform: uppercase;
+    letter-spacing: .12em;
+    text-indent: .12em;
     color: #6f8787;
     line-height: 1.2;
   }
   .score-box strong {
-    font-family: "Arial Black", "Segoe UI Black", "Segoe UI", sans-serif;
+    font-family: var(--font-display);
     font-weight: 900;
     font-size: calc(var(--s) * 30px);
     line-height: 1.05;
@@ -632,18 +634,18 @@
 <body>
 <main class="shell" id="shell">
   <canvas class="game-canvas" id="game" width="432" height="768" role="img"
-    aria-label="Flappy Bird city flight game. A yellow bird flies between green pipes past Guangzhou or Shenzhen landmarks. Tap, click, or press Space to flap."></canvas>
+    aria-label="飞翔小鸟：城市飞行小游戏。黄色小鸟在绿色管道之间飞行，背景是各城市的地标建筑。点击、触摸或按空格拍翅。"></canvas>
 
   <section class="overlay start-overlay show" id="startOverlay" aria-hidden="false">
     <div class="hero">
-      <div class="hero-kicker">One-button city flight</div>
+      <div class="hero-kicker">一键起飞 · 四城漫游</div>
       <h1 class="title" id="gameTitle">
-        <span class="line line-1">Flappy</span>
-        <span class="line line-2">Bird</span>
+        <span class="line line-1">飞翔</span>
+        <span class="line line-2">小鸟</span>
       </h1>
     </div>
-    <div class="city-picker" id="cityPicker" role="radiogroup" aria-label="选择地图">
-      <div class="city-label">选择地图 · MAP</div>
+    <div class="city-picker" id="cityPicker" role="radiogroup" aria-label="选择城市">
+      <div class="city-label">选择城市</div>
       <div class="city-pills">
         <button class="city-pill" type="button" role="radio" data-city="guangzhou" aria-checked="true">
           <svg class="city-icon" viewBox="0 0 24 30" aria-hidden="true">
@@ -658,25 +660,40 @@
           </svg>
           <span>深圳</span>
         </button>
+        <button class="city-pill" type="button" role="radio" data-city="shantou" aria-checked="false">
+          <svg class="city-icon" viewBox="0 0 24 30" aria-hidden="true">
+            <path d="M3 12.5Q7.6 11.2 12 5.6Q16.4 11.2 21 12.5Q16.5 11.4 12 11.9Q7.5 11.4 3 12.5Z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/>
+            <path d="M7.2 12.6V24M16.8 12.6V24M5 24.4h14M12 4.2V2.4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+          </svg>
+          <span>汕头</span>
+        </button>
+        <button class="city-pill" type="button" role="radio" data-city="raoping" aria-checked="false">
+          <svg class="city-icon" viewBox="0 0 24 30" aria-hidden="true">
+            <circle cx="12" cy="15.5" r="8.6" fill="none" stroke="currentColor" stroke-width="2.1"/>
+            <circle cx="12" cy="15.5" r="3.4" fill="none" stroke="currentColor" stroke-width="2.1"/>
+            <path d="M9.9 24v-2.2a2.1 2.1 0 0 1 4.2 0V24M12 3.4V6.9" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+          </svg>
+          <span>饶平</span>
+        </button>
       </div>
     </div>
     <div class="start-actions">
       <button class="btn btn-primary" id="startBtn" type="button">
-        <span>Start flying</span>
+        <span>开始飞行</span>
         <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </button>
-      <p class="controls-hint" aria-label="Tap, click, or press Space to flap">
-        <kbd>Tap</kbd><span aria-hidden="true">·</span><kbd>Click</kbd><span aria-hidden="true">·</span><kbd>Space</kbd>
-        <span class="hint-tail">to flap</span>
+      <p class="controls-hint" aria-label="轻点、点击或按空格拍翅">
+        <kbd>轻点</kbd><span aria-hidden="true">·</span><kbd>点击</kbd><span aria-hidden="true">·</span><kbd>空格</kbd>
+        <span class="hint-tail">拍翅</span>
       </p>
     </div>
   </section>
 
   <section class="overlay over-overlay" id="overOverlay" aria-hidden="true">
     <div class="over-card" id="overCard" role="dialog" aria-labelledby="overTitle" aria-describedby="medalLabel">
-      <div class="new-best" id="newBestBadge">New best!</div>
+      <div class="new-best" id="newBestBadge">新纪录！</div>
       <div class="medal" id="medal" data-tier="none" aria-hidden="true">
         <svg viewBox="0 0 84 88" aria-hidden="true">
           <path class="ribbon" d="M27 48 L16 82 L30 75 L37 85 L45 52 Z"/>
@@ -687,36 +704,36 @@
           <ellipse class="shine" cx="30.5" cy="23.5" rx="7" ry="3.4" transform="rotate(-32 30.5 23.5)"/>
         </svg>
       </div>
-      <p class="over-kicker">Flight report</p>
-      <h2 id="overTitle">Game Over</h2>
+      <p class="over-kicker">飞行报告</p>
+      <h2 id="overTitle">游戏结束</h2>
       <div class="score-grid">
         <div class="score-box">
-          <span>Score</span>
+          <span>本局得分</span>
           <strong id="finalScore">0</strong>
         </div>
         <div class="score-box is-best">
-          <span>Best</span>
+          <span>最高分</span>
           <strong id="finalBest">0</strong>
         </div>
       </div>
-      <p class="medal-label" id="medalLabel">No medal yet — keep flapping!</p>
+      <p class="medal-label" id="medalLabel">暂无奖牌，继续加油！</p>
       <button class="btn btn-primary" id="playAgainBtn" type="button">
         <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M19.5 12a7.5 7.5 0 1 1-2.3-5.4M19.5 4.5v4.8h-4.8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-        <span>Play again</span>
+        <span>再来一局</span>
       </button>
-      <p class="retry-hint" aria-hidden="true">Tap anywhere or press <kbd>Space</kbd> to retry</p>
-      <button class="change-city" id="changeCityBtn" type="button">换座城市飞 · Change city</button>
+      <p class="retry-hint" aria-hidden="true">轻点任意处或按 <kbd>空格</kbd> 重试</p>
+      <button class="change-city" id="changeCityBtn" type="button">换座城市飞</button>
     </div>
   </section>
 
   <div class="topbar">
-    <div class="best-pill" id="bestPill" title="Your best score">
-      <span class="pill-label">BEST</span>
+    <div class="best-pill" id="bestPill" title="历史最高分">
+      <span class="pill-label">最高分</span>
       <strong id="bestValue">0</strong>
     </div>
-    <button class="icon-btn" id="muteBtn" type="button" aria-label="Mute sound" aria-pressed="false" title="Mute sound">
+    <button class="icon-btn" id="muteBtn" type="button" aria-label="静音" aria-pressed="false" title="静音">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M3.5 9.3h3.3L11.6 5.2v13.6l-4.8-4.1H3.5z" fill="currentColor"/>
         <g class="sound-waves" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -859,7 +876,7 @@
   function applySoundUI() {
     muteBtn.classList.toggle('muted', !soundOn);
     muteBtn.setAttribute('aria-pressed', String(!soundOn));
-    const label = soundOn ? 'Mute sound' : 'Unmute sound';
+    const label = soundOn ? '静音' : '取消静音';
     muteBtn.setAttribute('aria-label', label);
     muteBtn.title = label;
   }
@@ -905,6 +922,8 @@
 
   const skylineFar = makeSkyline(11, { minW: 28, maxW: 50, minH: 58, maxH: 114 });
   const skylineNear = makeSkyline(29, { minW: 30, maxW: 58, minH: 36, maxH: 78 });
+  const skylineTownFar = makeSkyline(53, { minW: 30, maxW: 56, minH: 32, maxH: 68 });
+  const skylineTownNear = makeSkyline(71, { minW: 32, maxW: 62, minH: 22, maxH: 46 });
 
   const bushPattern = [];
   let bushWidth = 0;
@@ -928,8 +947,22 @@
   ];
 
   /* ============================================================
-     City maps: palettes + landmark silhouettes (Guangzhou / Shenzhen)
+     City maps: palettes + landmark silhouettes (广州 / 深圳 / 汕头 / 饶平)
   ============================================================ */
+  function vgrad(y0, y1, c0, c1) {
+    const g = ctx.createLinearGradient(0, y0, 0, y1);
+    g.addColorStop(0, c0);
+    g.addColorStop(1, c1);
+    return g;
+  }
+
+  function poly(pts) {
+    ctx.beginPath();
+    ctx.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+    ctx.closePath();
+  }
+
   function landmarkGrad(topY, baseY, c) {
     const g = ctx.createLinearGradient(0, topY, 0, baseY);
     g.addColorStop(0, c.body);
@@ -1376,11 +1409,1764 @@
     ctx.beginPath(); ctx.arc(cx + 19, baseY - 212, 2.1, 0, TAU); ctx.fill();
   }
 
+  /* ---------- 广州 · 新增地标 ---------- */
+
+  // 珠江新城双塔（西塔 IFC + 东塔 周大福金融中心）
+  function drawZhujiangTwins(cx, baseY, c) {
+    drawGuangzhouIFC(cx - 30, baseY, c);
+    drawCTF(cx + 31, baseY, c);
+  }
+
+  // 五羊石像及中山纪念堂
+  function drawFiveRamsHall(cx, baseY, c) {
+    baseY -= 44;
+    const hx = cx + 20;
+    const roofHi = '#3f8b97', roofLo = '#256271';
+    const ramLine = '#5b5342';
+
+    // 台基与台阶
+    ctx.fillStyle = vgrad(baseY - 5, baseY + 2, '#d6cdb6', '#b7ad94');
+    roundRectPath(hx - 68, baseY - 5, 136, 8, 2);
+    ctx.fill();
+    ctx.fillStyle = vgrad(baseY - 14, baseY, '#efe9d8', '#d6cdb6');
+    roundRectPath(hx - 58, baseY - 14, 116, 15, 3);
+    ctx.fill();
+    ctx.strokeStyle = c.outline; ctx.lineWidth = 1.2;
+    roundRectPath(hx - 58, baseY - 14, 116, 15, 3); ctx.stroke();
+
+    // 墙体
+    ctx.fillStyle = vgrad(baseY - 58, baseY - 14, '#fbf6e8', '#e1d8c2');
+    ctx.fillRect(hx - 42, baseY - 58, 84, 44);
+    // 大门
+    ctx.fillStyle = '#4a3a2c';
+    ctx.beginPath();
+    ctx.moveTo(hx - 9, baseY - 14);
+    ctx.lineTo(hx - 9, baseY - 36);
+    ctx.quadraticCurveTo(hx, baseY - 50, hx + 9, baseY - 36);
+    ctx.lineTo(hx + 9, baseY - 14);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(255, 214, 130, .5)';
+    ctx.fillRect(hx - 1, baseY - 42, 2, 28);
+    // 红柱
+    for (let i = 0; i < 7; i++) {
+      if (i === 3) continue;
+      const px = hx - 39 + i * 12.8;
+      ctx.fillStyle = '#bf4a30';
+      ctx.fillRect(px, baseY - 52, 5, 38);
+      ctx.fillStyle = 'rgba(82, 20, 10, .28)';
+      ctx.fillRect(px + 3.2, baseY - 52, 1.8, 38);
+    }
+    // 额枋
+    ctx.fillStyle = '#a83f29';
+    ctx.fillRect(hx - 44, baseY - 58, 88, 5);
+    ctx.fillStyle = 'rgba(255, 209, 102, .85)';
+    ctx.fillRect(hx - 44, baseY - 55, 88, 1.4);
+
+    // 下檐（蓝琉璃瓦）
+    const eaveY = baseY - 56, ridgeY = baseY - 82;
+    ctx.fillStyle = vgrad(ridgeY, eaveY + 4, roofHi, roofLo);
+    ctx.beginPath();
+    ctx.moveTo(hx - 64, eaveY - 7);
+    ctx.quadraticCurveTo(hx - 55, eaveY + 4, hx - 44, eaveY + 3);
+    ctx.lineTo(hx + 44, eaveY + 3);
+    ctx.quadraticCurveTo(hx + 55, eaveY + 4, hx + 64, eaveY - 7);
+    ctx.lineTo(hx + 30, ridgeY);
+    ctx.lineTo(hx - 30, ridgeY);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(12, 46, 56, .55)'; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,.24)'; ctx.lineWidth = 1.1;
+    for (let t = -5; t <= 5; t++) {
+      ctx.beginPath();
+      ctx.moveTo(hx + t * 5.2, ridgeY);
+      ctx.lineTo(hx + t * 8.6, eaveY + 2);
+      ctx.stroke();
+    }
+
+    // 上层墙身
+    ctx.fillStyle = vgrad(baseY - 94, baseY - 80, '#fbf6e8', '#ddd4bd');
+    ctx.fillRect(hx - 24, baseY - 94, 48, 14);
+    for (let i = 0; i < 4; i++) {
+      ctx.fillStyle = 'rgba(70, 86, 88, .5)';
+      ctx.fillRect(hx - 17 + i * 10, baseY - 89, 4, 6);
+    }
+
+    // 上檐
+    const eb = baseY - 90, apex = baseY - 134;
+    ctx.fillStyle = vgrad(apex, eb + 4, roofHi, roofLo);
+    ctx.beginPath();
+    ctx.moveTo(hx - 44, eb - 7);
+    ctx.quadraticCurveTo(hx - 36, eb + 3, hx - 27, eb + 2);
+    ctx.lineTo(hx + 27, eb + 2);
+    ctx.quadraticCurveTo(hx + 36, eb + 3, hx + 44, eb - 7);
+    ctx.quadraticCurveTo(hx + 15, eb - 16, hx + 3, apex);
+    ctx.lineTo(hx - 3, apex);
+    ctx.quadraticCurveTo(hx - 15, eb - 16, hx - 44, eb - 7);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(12, 46, 56, .55)'; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,.24)'; ctx.lineWidth = 1.1;
+    for (let t = -3; t <= 3; t++) {
+      ctx.beginPath();
+      ctx.moveTo(hx + t * 1.6, apex + 2);
+      ctx.lineTo(hx + t * 9.4, eb + 1);
+      ctx.stroke();
+    }
+
+    // 宝顶
+    ctx.fillStyle = '#b98b2e';
+    ctx.fillRect(hx - 2, apex - 8, 4, 9);
+    ctx.fillStyle = '#ffd166';
+    ctx.strokeStyle = 'rgba(96, 66, 10, .65)'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.arc(hx, apex - 12, 5.2, 0, TAU); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(hx, apex - 21, 3.2, 0, TAU); ctx.fill(); ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(hx - 1.3, apex - 24); ctx.lineTo(hx, apex - 34); ctx.lineTo(hx + 1.3, apex - 24);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+
+    // ---- 五羊石像（前方左侧） ----
+    const rx = cx - 66;
+    // 岩石基座
+    ctx.fillStyle = vgrad(baseY - 26, baseY + 2, '#c9c2b0', '#8f8878');
+    ctx.beginPath();
+    ctx.moveTo(rx - 24, baseY + 1);
+    ctx.lineTo(rx - 20, baseY - 18);
+    ctx.lineTo(rx - 8, baseY - 26);
+    ctx.lineTo(rx + 10, baseY - 25);
+    ctx.lineTo(rx + 21, baseY - 16);
+    ctx.lineTo(rx + 25, baseY + 1);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(72, 64, 48, .55)'; ctx.lineWidth = 1.4; ctx.stroke();
+
+    const drawRam = (x, y, s, flip, headDrop) => {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(flip ? -s : s, s);
+      // 腿
+      ctx.fillStyle = '#b3ab98';
+      ctx.fillRect(-11, -10, 4, 10);
+      ctx.fillRect(-4, -10, 3.6, 10);
+      ctx.fillRect(5, -10, 4, 10);
+      ctx.fillRect(11, -10, 3.4, 10);
+      // 身体
+      ctx.fillStyle = vgrad(-26, -4, '#f2ecdb', '#cdc6b3');
+      ctx.strokeStyle = ramLine; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.ellipse(1, -16, 15, 9, 0, 0, TAU); ctx.fill(); ctx.stroke();
+      // 尾
+      ctx.beginPath(); ctx.ellipse(-14.5, -19, 3, 2, -0.5, 0, TAU); ctx.fill(); ctx.stroke();
+      // 头颈
+      const hxr = headDrop ? 13 : 15.5;
+      const hyr = headDrop ? -13 : -27.5;
+      ctx.fillStyle = vgrad(hyr - 7, hyr + 7, '#f6f0e0', '#d3ccb9');
+      ctx.beginPath();
+      ctx.ellipse(hxr, hyr, 5.6, 7, headDrop ? 0.5 : 0.35, 0, TAU);
+      ctx.fill(); ctx.stroke();
+      // 羊角
+      ctx.strokeStyle = ramLine; ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(hxr - 1.5, hyr - 5.5, 4.6, 0.15, Math.PI * 1.45);
+      ctx.stroke();
+      // 眼
+      ctx.fillStyle = ramLine;
+      ctx.beginPath(); ctx.arc(hxr + 2.4, hyr - 0.4, 0.9, 0, TAU); ctx.fill();
+      ctx.restore();
+    };
+    drawRam(rx - 16, baseY - 24, 0.62, false, true);
+    drawRam(rx + 18, baseY - 23, 0.58, true, true);
+    drawRam(rx + 1, baseY - 25, 1.02, false, false);
+  }
+
+  // 广州白鹅潭万象城
+  function drawBaietanMixC(cx, baseY, c) {
+    baseY -= 54;
+    // 右后方塔楼
+    const tx = cx + 8, tw = 36, top = baseY - 158;
+    ctx.fillStyle = landmarkGrad(top, baseY, c);
+    roundRectPath(tx, top, tw, 160, 5); ctx.fill();
+    // 竖向幕墙
+    ctx.strokeStyle = c.line; ctx.lineWidth = 1.1;
+    ctx.beginPath();
+    for (let x = tx + 6; x < tx + tw - 2; x += 6.4) { ctx.moveTo(x, top + 4); ctx.lineTo(x, baseY - 4); }
+    ctx.stroke();
+    landmarkWindows(tx + 5, top + 12, tw - 10, 132, 4, 11, c, 9);
+    ctx.fillStyle = 'rgba(255,255,255,.18)';
+    poly([[tx + 3, baseY], [tx + 11, top + 3], [tx + 17, top + 3], [tx + 9, baseY]]);
+    ctx.fill();
+    ctx.strokeStyle = c.outline; ctx.lineWidth = 1.5;
+    roundRectPath(tx, top, tw, 160, 5); ctx.stroke();
+    ctx.fillStyle = c.body;
+    roundRectPath(tx - 3, top - 7, tw + 6, 9, 4); ctx.fill();
+    ctx.strokeStyle = c.outline; ctx.lineWidth = 1.3;
+    roundRectPath(tx - 3, top - 7, tw + 6, 9, 4); ctx.stroke();
+    ctx.fillStyle = c.accent;
+    ctx.beginPath(); ctx.arc(tx + tw / 2, top - 9, 2.4, 0, TAU); ctx.fill();
+
+    // 前方商业裙房（弧形玻璃幕墙）
+    const glTop = baseY - 64, glL = cx - 78, glR = cx + 26;
+    const glassPath = () => {
+      ctx.beginPath();
+      ctx.moveTo(glL, baseY - 2);
+      ctx.lineTo(glL, glTop + 28);
+      ctx.quadraticCurveTo(glL, glTop, glL + 28, glTop);
+      ctx.lineTo(glR, glTop);
+      ctx.lineTo(glR, baseY - 2);
+      ctx.closePath();
+    };
+    ctx.fillStyle = vgrad(glTop, baseY, c.bodyLow, c.body);
+    glassPath(); ctx.fill();
+    ctx.save(); glassPath(); ctx.clip();
+    // 幕墙格栅
+    ctx.strokeStyle = c.line; ctx.lineWidth = 1.15;
+    ctx.beginPath();
+    for (let x = glL + 10; x < glR; x += 10.4) { ctx.moveTo(x, glTop); ctx.lineTo(x, baseY); }
+    for (let y = glTop + 13; y < baseY; y += 13) { ctx.moveTo(glL, y); ctx.lineTo(glR, y); }
+    ctx.stroke();
+    // 亮灯铺位
+    for (let r = 0; r < 4; r++) for (let q = 0; q < 9; q++) {
+      if (((r * 5 + q * 4 + 1) % 8) === 0) {
+        ctx.fillStyle = c.win;
+        ctx.fillRect(glL + 12 + q * 10.4, glTop + 6 + r * 13, 6.4, 8);
+      }
+    }
+    // 斜向反光
+    ctx.fillStyle = 'rgba(255,255,255,.14)';
+    poly([[glL + 6, baseY], [glL + 34, glTop], [glL + 58, glTop], [glL + 30, baseY]]);
+    ctx.fill();
+    // 拱形入口
+    ctx.fillStyle = '#1c4a56';
+    ctx.beginPath();
+    ctx.moveTo(cx - 34, baseY - 2);
+    ctx.lineTo(cx - 34, baseY - 26);
+    ctx.quadraticCurveTo(cx - 22, baseY - 40, cx - 10, baseY - 26);
+    ctx.lineTo(cx - 10, baseY - 2);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(255, 214, 130, .78)';
+    ctx.beginPath();
+    ctx.moveTo(cx - 29, baseY - 2);
+    ctx.lineTo(cx - 29, baseY - 25);
+    ctx.quadraticCurveTo(cx - 22, baseY - 34, cx - 15, baseY - 25);
+    ctx.lineTo(cx - 15, baseY - 2);
+    ctx.closePath(); ctx.fill();
+    ctx.restore();
+    ctx.strokeStyle = c.outline; ctx.lineWidth = 1.5;
+    glassPath(); ctx.stroke();
+
+    // 白色波浪雨棚
+    const canopy = () => {
+      ctx.beginPath();
+      ctx.moveTo(cx - 88, baseY - 60);
+      ctx.bezierCurveTo(cx - 56, baseY - 92, cx - 18, baseY - 98, cx + 14, baseY - 86);
+      ctx.bezierCurveTo(cx + 34, baseY - 78, cx + 48, baseY - 76, cx + 58, baseY - 88);
+      ctx.lineTo(cx + 68, baseY - 77);
+      ctx.bezierCurveTo(cx + 52, baseY - 62, cx + 34, baseY - 64, cx + 12, baseY - 72);
+      ctx.bezierCurveTo(cx - 18, baseY - 84, cx - 54, baseY - 78, cx - 80, baseY - 50);
+      ctx.closePath();
+    };
+    ctx.fillStyle = vgrad(baseY - 98, baseY - 50, '#fffaf0', '#e3d9c2');
+    canopy(); ctx.fill();
+    ctx.strokeStyle = c.outline; ctx.lineWidth = 1.5;
+    canopy(); ctx.stroke();
+    // 雨棚高光与暖色灯带
+    ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 2.2; ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(cx - 82, baseY - 60);
+    ctx.bezierCurveTo(cx - 52, baseY - 88, cx - 16, baseY - 93, cx + 14, baseY - 82);
+    ctx.bezierCurveTo(cx + 34, baseY - 75, cx + 48, baseY - 73, cx + 58, baseY - 84);
+    ctx.stroke();
+    ctx.strokeStyle = c.accent; ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.moveTo(cx - 76, baseY - 53);
+    ctx.bezierCurveTo(cx - 52, baseY - 74, cx - 18, baseY - 80, cx + 12, baseY - 69);
+    ctx.bezierCurveTo(cx + 34, baseY - 62, cx + 50, baseY - 62, cx + 63, baseY - 74);
+    ctx.stroke();
+
+    // 广场铺地
+    ctx.fillStyle = vgrad(baseY - 4, baseY + 2, '#efe7d3', '#c6bca4');
+    roundRectPath(cx - 92, baseY - 4, 142, 6, 2); ctx.fill();
+    ctx.strokeStyle = c.outline; ctx.lineWidth = 1.1;
+    roundRectPath(cx - 92, baseY - 4, 142, 6, 2); ctx.stroke();
+  }
+
+  /* ---------- 深圳 · 新增地标 ---------- */
+
+  // 深圳星河双子塔
+  function drawGalaxyTwin(cx, baseY, c) {
+    // 商业裙楼
+    ctx.fillStyle = landmarkGrad(baseY - 26, baseY + 2, c);
+    roundRectPath(cx - 50, baseY - 25, 100, 28, 4); ctx.fill();
+    ctx.strokeStyle = c.outline; ctx.lineWidth = 1.5;
+    roundRectPath(cx - 50, baseY - 25, 100, 28, 4); ctx.stroke();
+    for (let i = 0; i < 8; i++) {
+      ctx.fillStyle = (i % 3 === 1) ? c.win : 'rgba(255,255,255,.22)';
+      ctx.fillRect(cx - 44 + i * 11.6, baseY - 18, 7, 12);
+    }
+
+    // 空中连廊
+    ctx.fillStyle = landmarkGrad(baseY - 52, baseY - 32, c);
+    roundRectPath(cx - 15, baseY - 50, 30, 11, 3); ctx.fill();
+    ctx.strokeStyle = c.outline;
+    roundRectPath(cx - 15, baseY - 50, 30, 11, 3); ctx.stroke();
+    ctx.fillStyle = c.accent;
+    for (let i = 0; i < 4; i++) ctx.fillRect(cx - 10.5 + i * 5.6, baseY - 46, 3, 3.4);
+
+    const tower = (tx, flip) => {
+      const top = baseY - 204;
+      const hwB = 17, hwT = 13.5;
+      const bodyPath = () => {
+        ctx.beginPath();
+        ctx.moveTo(tx - hwB, baseY - 22);
+        ctx.quadraticCurveTo(tx - hwB + 1, baseY - 120, tx - hwT, top);
+        ctx.lineTo(tx + hwT, top);
+        ctx.quadraticCurveTo(tx + hwB - 1, baseY - 120, tx + hwB, baseY - 22);
+        ctx.closePath();
+      };
+      ctx.fillStyle = landmarkGrad(top, baseY - 22, c);
+      bodyPath(); ctx.fill();
+      ctx.save(); bodyPath(); ctx.clip();
+      // 竖向玻璃幕墙
+      ctx.strokeStyle = c.line; ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      for (let d = -12; d <= 12; d += 6) {
+        ctx.moveTo(tx + d * 0.76, top); ctx.lineTo(tx + d, baseY);
+      }
+      ctx.stroke();
+      // 楼层线
+      ctx.strokeStyle = 'rgba(255,255,255,.13)';
+      ctx.beginPath();
+      for (let y = top + 12; y < baseY; y += 13) { ctx.moveTo(tx - 22, y); ctx.lineTo(tx + 22, y); }
+      ctx.stroke();
+      // 亮灯窗
+      for (let r = 0; r < 15; r++) {
+        for (let q = 0; q < 4; q++) {
+          if (((r * 7 + q * 5 + (flip ? 3 : 0)) % 13) === 0) {
+            ctx.fillStyle = c.win;
+            ctx.fillRect(tx - 12 + q * 6.6, top + 10 + r * 12.4, 3.6, 5.6);
+          }
+        }
+      }
+      // 竖向高光
+      ctx.fillStyle = 'rgba(255,255,255,.16)';
+      poly([
+        [tx - hwB + 2, baseY - 22], [tx - hwT + 1, top],
+        [tx - hwT + 5, top], [tx - hwB + 7, baseY - 22]
+      ]);
+      ctx.fill();
+      ctx.restore();
+      // 轮廓
+      ctx.strokeStyle = c.outline; ctx.lineWidth = 1.5;
+      bodyPath(); ctx.stroke();
+      // 塔冠
+      ctx.fillStyle = c.body;
+      ctx.beginPath();
+      ctx.moveTo(tx - hwT - 2, top + 1);
+      ctx.lineTo(tx - hwT + 4, top - 13);
+      ctx.lineTo(tx + hwT - 4, top - 13);
+      ctx.lineTo(tx + hwT + 2, top + 1);
+      ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = c.outline; ctx.lineWidth = 1.4; ctx.stroke();
+      ctx.fillStyle = 'rgba(255,255,255,.25)';
+      ctx.fillRect(tx - hwT + 4.6, top - 11, hwT * 2 - 9.2, 1.4);
+      ctx.fillStyle = c.accent;
+      ctx.beginPath(); ctx.arc(tx, top - 15, 2.2, 0, TAU); ctx.fill();
+    };
+    tower(cx - 27, false);
+    tower(cx + 27, true);
+  }
+
+  // 深圳国贸大厦
+  function drawGuomao(cx, baseY, c) {
+    // 裙楼
+    ctx.fillStyle = landmarkGrad(baseY - 30, baseY + 2, c);
+    roundRectPath(cx - 32, baseY - 30, 64, 33, 3); ctx.fill();
+    ctx.strokeStyle = c.outline; ctx.lineWidth = 1.5;
+    roundRectPath(cx - 32, baseY - 30, 64, 33, 3); ctx.stroke();
+    for (let i = 0; i < 4; i++) {
+      ctx.fillStyle = i % 2 ? 'rgba(255,255,255,.24)' : c.win;
+      ctx.fillRect(cx - 27, baseY - 25 + i * 6.4, 54, 2.8);
+    }
+
+    // 主楼身
+    const top = baseY - 156;
+    ctx.fillStyle = landmarkGrad(top, baseY - 28, c);
+    ctx.fillRect(cx - 20, top, 40, 130);
+    for (let i = 0; i < 5; i++) {
+      const wx = cx - 16.5 + i * 7;
+      for (let r = 0; r < 11; r++) {
+        const lit = ((r * 5 + i * 3 + 2) % 9) === 0;
+        ctx.fillStyle = lit ? c.win : c.line;
+        ctx.fillRect(wx, top + 7 + r * 10.8, 3.6, 6.6);
+      }
+    }
+    ctx.fillStyle = 'rgba(255,255,255,.18)';
+    ctx.fillRect(cx - 20, top, 2.6, 130);
+    ctx.fillRect(cx + 17.4, top, 2.6, 130);
+    ctx.strokeStyle = c.outline; ctx.lineWidth = 1.5;
+    ctx.strokeRect(cx - 20, top, 40, 130);
+
+    // 顶部旋转餐厅（圆盘）
+    ctx.fillStyle = c.body;
+    ctx.fillRect(cx - 12, top - 8, 24, 9);
+    ctx.fillStyle = landmarkGrad(top - 26, top - 4, c);
+    ctx.beginPath(); ctx.ellipse(cx, top - 12, 28, 9.5, 0, 0, TAU); ctx.fill();
+    ctx.strokeStyle = c.outline; ctx.lineWidth = 1.5; ctx.stroke();
+    // 餐厅窗带
+    ctx.fillStyle = 'rgba(255,255,255,.34)';
+    for (let i = 0; i < 9; i++) {
+      const dx = -21 + i * 5.25;
+      ctx.beginPath();
+      ctx.ellipse(cx + dx, top - 11.6 + Math.abs(i - 4) * 0.5, 1.5, 3.4, 0, 0, TAU);
+      ctx.fill();
+    }
+    // 屋顶圆盖
+    ctx.fillStyle = landmarkGrad(top - 28, top - 18, c);
+    ctx.beginPath(); ctx.ellipse(cx, top - 21, 17, 5, 0, 0, TAU); ctx.fill();
+    ctx.strokeStyle = c.outline; ctx.stroke();
+
+    // 天线桅杆
+    ctx.fillStyle = c.body;
+    ctx.fillRect(cx - 1.6, top - 58, 3.2, 38);
+    ctx.fillRect(cx - 7, top - 44, 14, 2.4);
+    ctx.fillRect(cx - 5, top - 50, 10, 2);
+    ctx.fillStyle = c.accent;
+    ctx.beginPath(); ctx.arc(cx, top - 59, 2.4, 0, TAU); ctx.fill();
+  }
+
+  // 深圳大运中心（三块水晶石场馆）
+  function drawUniversiade(cx, baseY, c) {
+    baseY -= 22;
+    // 广场基座
+    ctx.fillStyle = vgrad(baseY - 6, baseY + 2, 'rgba(255,255,255,.62)', 'rgba(255,255,255,.24)');
+    roundRectPath(cx - 92, baseY - 5, 184, 8, 4); ctx.fill();
+    ctx.strokeStyle = c.outline; ctx.lineWidth = 1.2;
+    roundRectPath(cx - 92, baseY - 5, 184, 8, 4); ctx.stroke();
+
+    const crystal = (x, w, h) => {
+      const hw = w / 2;
+      const topY = baseY - h;
+      const shY = baseY - h * 0.42;
+      const path = () => {
+        ctx.beginPath();
+        ctx.moveTo(x, topY);
+        ctx.lineTo(x + hw, shY);
+        ctx.lineTo(x + hw * 0.82, baseY - 4);
+        ctx.lineTo(x - hw * 0.82, baseY - 4);
+        ctx.lineTo(x - hw, shY);
+        ctx.closePath();
+      };
+      ctx.fillStyle = landmarkGrad(topY, baseY, c);
+      path(); ctx.fill();
+      ctx.save(); path(); ctx.clip();
+      // 左侧亮切面
+      ctx.fillStyle = 'rgba(255,255,255,.34)';
+      poly([[x, topY], [x - hw, shY], [x - hw * 0.2, baseY - 4], [x - hw * 0.1, shY + 4]]);
+      ctx.fill();
+      // 右侧暗切面
+      ctx.fillStyle = 'rgba(10,40,80,.16)';
+      poly([[x, topY], [x + hw, shY], [x + hw * 0.82, baseY - 4], [x + hw * 0.1, baseY - 4]]);
+      ctx.fill();
+      // 顶部高光
+      ctx.fillStyle = 'rgba(255,255,255,.46)';
+      poly([[x, topY], [x - hw * 0.22, shY + 2], [x + hw * 0.16, shY + 6], [x + hw * 0.1, topY + h * 0.24]]);
+      ctx.fill();
+      // 棱线
+      ctx.strokeStyle = c.line; ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(x, topY); ctx.lineTo(x - hw, shY);
+      ctx.moveTo(x, topY); ctx.lineTo(x + hw, shY);
+      ctx.moveTo(x, topY); ctx.lineTo(x, baseY - 4);
+      ctx.moveTo(x - hw, shY); ctx.lineTo(x, baseY - 4);
+      ctx.moveTo(x + hw, shY); ctx.lineTo(x, baseY - 4);
+      ctx.stroke();
+      // 底部灯带
+      ctx.fillStyle = c.accent;
+      ctx.fillRect(x - hw, baseY - 9, w, 2.2);
+      ctx.restore();
+      ctx.strokeStyle = c.outline; ctx.lineWidth = 1.6;
+      path(); ctx.stroke();
+      // 顶饰
+      ctx.fillStyle = c.accent;
+      ctx.beginPath(); ctx.arc(x, topY + 1, 2, 0, TAU); ctx.fill();
+    };
+    crystal(cx - 56, 64, 80);
+    crystal(cx + 56, 66, 86);
+    crystal(cx, 104, 120);
+
+    // 主入口
+    ctx.fillStyle = 'rgba(10,40,80,.4)';
+    ctx.beginPath();
+    ctx.moveTo(cx - 11, baseY - 5);
+    ctx.lineTo(cx - 11, baseY - 30);
+    ctx.quadraticCurveTo(cx, baseY - 42, cx + 11, baseY - 30);
+    ctx.lineTo(cx + 11, baseY - 5);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = c.win;
+    ctx.beginPath(); ctx.arc(cx, baseY - 27, 2.4, 0, TAU); ctx.fill();
+  }
+
+  // 华联大厦（大钟楼）
+  function drawHualianClock(cx, baseY, c) {
+    // 主楼身
+    ctx.fillStyle = landmarkGrad(baseY - 96, baseY + 2, c);
+    ctx.fillRect(cx - 40, baseY - 92, 80, 95);
+    landmarkWindows(cx - 35, baseY - 84, 70, 72, 6, 6, c, 5);
+    ctx.fillStyle = 'rgba(255,255,255,.2)';
+    ctx.fillRect(cx - 40, baseY - 92, 2.8, 95);
+    ctx.fillRect(cx + 37.2, baseY - 92, 2.8, 95);
+    ctx.strokeStyle = c.outline; ctx.lineWidth = 1.5;
+    ctx.strokeRect(cx - 40, baseY - 92, 80, 95);
+    // 入口
+    ctx.fillStyle = 'rgba(22, 46, 54, .8)';
+    ctx.beginPath();
+    ctx.moveTo(cx - 12, baseY);
+    ctx.lineTo(cx - 12, baseY - 20);
+    ctx.quadraticCurveTo(cx, baseY - 32, cx + 12, baseY - 20);
+    ctx.lineTo(cx + 12, baseY);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = c.accent; ctx.lineWidth = 1.6; ctx.stroke();
+
+    // 钟塔腰身
+    const tTop = baseY - 112;
+    ctx.fillStyle = landmarkGrad(tTop, baseY - 6, c);
+    ctx.fillRect(cx - 16, tTop, 32, 112);
+    landmarkWindows(cx - 12, tTop + 8, 24, 92, 3, 8, c, 2);
+    ctx.fillStyle = 'rgba(255,255,255,.2)';
+    ctx.fillRect(cx - 16, tTop, 2.6, 112);
+    ctx.fillRect(cx + 13.4, tTop, 2.6, 112);
+    ctx.strokeStyle = c.outline; ctx.lineWidth = 1.5;
+    ctx.strokeRect(cx - 16, tTop, 32, 112);
+
+    // 钟楼体
+    const cTop = baseY - 192;
+    ctx.fillStyle = landmarkGrad(cTop, tTop, c);
+    roundRectPath(cx - 21, cTop, 42, 84, 3); ctx.fill();
+    ctx.strokeStyle = c.outline; ctx.lineWidth = 1.5;
+    roundRectPath(cx - 21, cTop, 42, 84, 3); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,.22)';
+    ctx.fillRect(cx - 17, cTop + 7, 3, 18);
+    ctx.fillRect(cx + 14, cTop + 7, 3, 18);
+
+    // 钟面
+    const cy = baseY - 158;
+    ctx.fillStyle = '#fffbf0';
+    ctx.beginPath(); ctx.arc(cx, cy, 15, 0, TAU); ctx.fill();
+    ctx.strokeStyle = '#173b43'; ctx.lineWidth = 2.6;
+    ctx.beginPath(); ctx.arc(cx, cy, 15, 0, TAU); ctx.stroke();
+    ctx.strokeStyle = '#2a4a52'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.arc(cx, cy, 12.6, 0, TAU); ctx.stroke();
+    // 刻度
+    for (let i = 0; i < 12; i++) {
+      const a = i * Math.PI / 6;
+      const r0 = i % 3 === 0 ? 9.2 : 10.5;
+      ctx.lineWidth = i % 3 === 0 ? 2 : 1.2;
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.sin(a) * r0, cy - Math.cos(a) * r0);
+      ctx.lineTo(cx + Math.sin(a) * 12.2, cy - Math.cos(a) * 12.2);
+      ctx.stroke();
+    }
+    // 指针（十点十分）
+    ctx.strokeStyle = '#173b43'; ctx.lineCap = 'round';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx - 5.4, cy - 4.6); ctx.stroke();
+    ctx.lineWidth = 1.7;
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + 6.4, cy - 7.2); ctx.stroke();
+    ctx.fillStyle = '#d98700';
+    ctx.beginPath(); ctx.arc(cx, cy, 1.8, 0, TAU); ctx.fill();
+
+    // 钟楼顶
+    ctx.fillStyle = c.body;
+    ctx.beginPath();
+    ctx.moveTo(cx - 24, cTop + 1);
+    ctx.lineTo(cx - 16, cTop - 12);
+    ctx.lineTo(cx + 16, cTop - 12);
+    ctx.lineTo(cx + 24, cTop + 1);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = c.outline; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.fillStyle = c.body;
+    ctx.fillRect(cx - 9, cTop - 20, 18, 9);
+    ctx.strokeRect(cx - 9, cTop - 20, 18, 9);
+    ctx.beginPath();
+    ctx.moveTo(cx - 10, cTop - 20);
+    ctx.lineTo(cx, cTop - 32);
+    ctx.lineTo(cx + 10, cTop - 20);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    // 旗杆
+    ctx.strokeStyle = c.outline; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.moveTo(cx, cTop - 32); ctx.lineTo(cx, cTop - 48); ctx.stroke();
+    ctx.fillStyle = c.accent;
+    ctx.beginPath(); ctx.arc(cx, cTop - 49, 2.2, 0, TAU); ctx.fill();
+  }
+
+  /* ---------- 汕头 · 地标 ---------- */
+
+  // 小公园中山纪念亭
+  function drawXiaogongyuanPavilion(cx, baseY, c) {
+    const stoneHi = '#f3ecdb', stoneMid = '#d8cfb8', stoneLow = '#b5ab93';
+    const roofHi = '#3aa391', roofLo = '#1c6a63';
+    const colRed = '#c8452c', colDark = '#8f2c1c';
+
+    // 两层八角石台基
+    ctx.fillStyle = vgrad(baseY - 6, baseY + 2, stoneMid, stoneLow);
+    roundRectPath(cx - 56, baseY - 5, 112, 8, 3); ctx.fill();
+    ctx.fillStyle = vgrad(baseY - 12, baseY - 2, stoneHi, stoneMid);
+    roundRectPath(cx - 48, baseY - 11, 96, 9, 3); ctx.fill();
+    ctx.strokeStyle = c.outline; ctx.lineWidth = 1.2;
+    roundRectPath(cx - 48, baseY - 11, 96, 9, 3); ctx.stroke();
+    // 台阶
+    ctx.fillStyle = stoneHi;
+    ctx.fillRect(cx - 12, baseY - 4, 24, 6);
+    ctx.strokeStyle = 'rgba(60,50,30,.35)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(cx - 12, baseY + 2); ctx.lineTo(cx + 12, baseY + 2); ctx.stroke();
+
+    // 后排柱（暗）
+    ctx.fillStyle = colDark;
+    ctx.fillRect(cx - 24, baseY - 64, 4.4, 54);
+    ctx.fillRect(cx + 19.6, baseY - 64, 4.4, 54);
+    // 美人靠围栏
+    ctx.strokeStyle = '#a63a25'; ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(cx - 36, baseY - 22); ctx.lineTo(cx + 36, baseY - 22);
+    ctx.moveTo(cx - 36, baseY - 30); ctx.lineTo(cx + 36, baseY - 30);
+    ctx.stroke();
+    ctx.lineWidth = 1.4;
+    for (let i = 0; i <= 8; i++) {
+      const x = cx - 36 + i * 9;
+      ctx.beginPath(); ctx.moveTo(x, baseY - 30); ctx.lineTo(x, baseY - 22); ctx.stroke();
+    }
+    // 前排四根红柱
+    for (const dx of [-36, -12, 12, 36]) {
+      ctx.fillStyle = colRed;
+      ctx.fillRect(cx + dx - 2.5, baseY - 68, 5, 58);
+      ctx.fillStyle = 'rgba(80, 20, 10, .3)';
+      ctx.fillRect(cx + dx + 0.6, baseY - 68, 1.9, 58);
+    }
+    // 额枋
+    ctx.fillStyle = '#8f2c1c';
+    ctx.fillRect(cx - 40, baseY - 70, 80, 4.6);
+    ctx.fillStyle = '#ffd166';
+    ctx.fillRect(cx - 40, baseY - 66.4, 80, 1.2);
+
+    // 下檐
+    const eb1 = baseY - 68, top1 = baseY - 96;
+    const lowerRoof = () => {
+      ctx.beginPath();
+      ctx.moveTo(cx - 64, eb1 - 10);
+      ctx.quadraticCurveTo(cx - 54, eb1 + 4, cx - 43, eb1 + 3);
+      ctx.lineTo(cx + 43, eb1 + 3);
+      ctx.quadraticCurveTo(cx + 54, eb1 + 4, cx + 64, eb1 - 10);
+      ctx.lineTo(cx + 27, top1);
+      ctx.lineTo(cx - 27, top1);
+      ctx.closePath();
+    };
+    ctx.fillStyle = vgrad(top1, eb1 + 4, roofHi, roofLo);
+    lowerRoof(); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.24)'; ctx.lineWidth = 1.2;
+    for (let t = -4; t <= 4; t++) {
+      ctx.beginPath();
+      ctx.moveTo(cx + t * 6.2, top1);
+      ctx.lineTo(cx + t * 10.4, eb1 + 2);
+      ctx.stroke();
+    }
+    ctx.strokeStyle = 'rgba(10, 52, 52, .6)'; ctx.lineWidth = 1.5;
+    lowerRoof(); ctx.stroke();
+    // 檐口高光
+    ctx.strokeStyle = 'rgba(255,255,255,.4)'; ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(cx - 62, eb1 - 8);
+    ctx.quadraticCurveTo(cx - 53, eb1 + 2.2, cx - 43, eb1 + 1.6);
+    ctx.lineTo(cx + 43, eb1 + 1.6);
+    ctx.quadraticCurveTo(cx + 53, eb1 + 2.2, cx + 62, eb1 - 8);
+    ctx.stroke();
+
+    // 灯笼
+    for (const dx of [-30, 30]) {
+      ctx.strokeStyle = '#7a2a18'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(cx + dx, eb1 + 3); ctx.lineTo(cx + dx, eb1 + 9); ctx.stroke();
+      ctx.fillStyle = '#d9432c';
+      ctx.beginPath(); ctx.ellipse(cx + dx, eb1 + 14, 4.6, 5.4, 0, 0, TAU); ctx.fill();
+      ctx.strokeStyle = '#7a2a18'; ctx.lineWidth = 1.2; ctx.stroke();
+      ctx.fillStyle = '#ffd166';
+      ctx.fillRect(cx + dx - 2, eb1 + 8.2, 4, 1.6);
+      ctx.fillRect(cx + dx - 2, eb1 + 18.8, 4, 1.6);
+    }
+
+    // 上层墙身与匾额
+    const wallY = top1 - 12;
+    ctx.fillStyle = vgrad(wallY, wallY + 13, '#fbf6e8', '#e0d7c0');
+    ctx.fillRect(cx - 21, wallY, 42, 13);
+    ctx.fillStyle = '#7a2a18';
+    ctx.fillRect(cx - 9, wallY + 3, 18, 6);
+    ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 1;
+    ctx.strokeRect(cx - 9, wallY + 3, 18, 6);
+
+    // 上檐
+    const eb2 = wallY, apex = wallY - 42;
+    const upperRoof = () => {
+      ctx.beginPath();
+      ctx.moveTo(cx - 48, eb2 - 8);
+      ctx.quadraticCurveTo(cx - 38, eb2 + 4, cx - 28, eb2 + 3);
+      ctx.lineTo(cx + 28, eb2 + 3);
+      ctx.quadraticCurveTo(cx + 38, eb2 + 4, cx + 48, eb2 - 8);
+      ctx.quadraticCurveTo(cx + 16, eb2 - 20, cx + 3, apex);
+      ctx.lineTo(cx - 3, apex);
+      ctx.quadraticCurveTo(cx - 16, eb2 - 20, cx - 48, eb2 - 8);
+      ctx.closePath();
+    };
+    ctx.fillStyle = vgrad(apex, eb2 + 4, roofHi, roofLo);
+    upperRoof(); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.24)'; ctx.lineWidth = 1.2;
+    for (let t = -3; t <= 3; t++) {
+      ctx.beginPath();
+      ctx.moveTo(cx + t * 1.4, apex + 2);
+      ctx.lineTo(cx + t * 8.8, eb2 + 2);
+      ctx.stroke();
+    }
+    ctx.strokeStyle = 'rgba(10, 52, 52, .6)'; ctx.lineWidth = 1.5;
+    upperRoof(); ctx.stroke();
+
+    // 宝顶
+    ctx.fillStyle = '#b98b2e';
+    ctx.fillRect(cx - 1.8, apex - 5, 3.6, 6);
+    ctx.fillStyle = '#ffd166';
+    ctx.strokeStyle = '#8a6516'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.arc(cx, apex - 8, 5.4, 0, TAU); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx, apex - 17, 3.4, 0, TAU); ctx.fill(); ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(cx - 1.4, apex - 20); ctx.lineTo(cx, apex - 30); ctx.lineTo(cx + 1.4, apex - 20);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+  }
+
+  // 汕头海湾大桥（A 形主塔斜拉桥）
+  function drawBayBridge(cx, baseY, c) {
+    baseY -= 40;
+    const concreteHi = '#f6f2e6', concreteMid = '#d9d3c2', concreteLow = '#aaa392';
+    const deckY = baseY - 78;
+
+    // 海面
+    ctx.fillStyle = vgrad(baseY - 24, baseY + 2, '#63c6df', '#2d86ae');
+    roundRectPath(cx - 104, baseY - 23, 208, 27, 7); ctx.fill();
+    ctx.strokeStyle = 'rgba(18, 78, 104, .45)'; ctx.lineWidth = 1.3;
+    roundRectPath(cx - 104, baseY - 23, 208, 27, 7); ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 1.4;
+    for (let i = 0; i < 4; i++) {
+      const wx = cx - 84 + i * 46;
+      const wy = baseY - 15 + (i % 2) * 8;
+      ctx.beginPath();
+      ctx.moveTo(wx, wy);
+      ctx.quadraticCurveTo(wx + 5, wy - 2.6, wx + 10, wy);
+      ctx.quadraticCurveTo(wx + 15, wy + 2.4, wx + 20, wy);
+      ctx.stroke();
+    }
+
+    // 桥墩
+    for (const dx of [-72, 72]) {
+      ctx.fillStyle = vgrad(deckY, baseY - 12, concreteMid, concreteLow);
+      ctx.fillRect(cx + dx - 5, deckY + 4, 10, baseY - 12 - deckY);
+      ctx.fillStyle = 'rgba(255,255,255,.35)';
+      ctx.fillRect(cx + dx - 5, deckY + 4, 2.4, baseY - 12 - deckY);
+      ctx.strokeStyle = 'rgba(52, 60, 60, .4)'; ctx.lineWidth = 1.2;
+      ctx.strokeRect(cx + dx - 5, deckY + 4, 10, baseY - 12 - deckY);
+    }
+
+    // 桥面
+    ctx.fillStyle = vgrad(deckY - 5, deckY + 8, concreteHi, concreteMid);
+    roundRectPath(cx - 106, deckY - 3, 212, 10, 2.5); ctx.fill();
+    ctx.strokeStyle = 'rgba(40, 48, 48, .5)'; ctx.lineWidth = 1.3;
+    roundRectPath(cx - 106, deckY - 3, 212, 10, 2.5); ctx.stroke();
+    // 护栏
+    ctx.strokeStyle = concreteHi; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(cx - 104, deckY - 8); ctx.lineTo(cx + 104, deckY - 8); ctx.stroke();
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let x = -102; x <= 102; x += 12) { ctx.moveTo(cx + x, deckY - 8); ctx.lineTo(cx + x, deckY - 3); }
+    ctx.stroke();
+
+    // 主塔（A 形）
+    const apexY = baseY - 206;
+    const drawLeg = (sign) => {
+      const path = () => {
+        ctx.beginPath();
+        ctx.moveTo(cx + sign * 14, baseY - 14);
+        ctx.quadraticCurveTo(cx + sign * 9.5, baseY - 118, cx + sign * 1.6, apexY);
+      };
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = 'rgba(52, 60, 60, .55)'; ctx.lineWidth = 11;
+      path(); ctx.stroke();
+      ctx.strokeStyle = vgrad(apexY, baseY, concreteHi, concreteMid); ctx.lineWidth = 7.8;
+      path(); ctx.stroke();
+      // 塔腿高光
+      ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(cx + sign * 12.4, baseY - 24);
+      ctx.quadraticCurveTo(cx + sign * 8, baseY - 118, cx + sign * 0.8, apexY + 12);
+      ctx.stroke();
+    };
+    // 横梁
+    ctx.fillStyle = concreteMid;
+    ctx.strokeStyle = 'rgba(52, 60, 60, .5)'; ctx.lineWidth = 1.2;
+    ctx.fillRect(cx - 8, apexY + 52, 16, 4.4);
+    ctx.strokeRect(cx - 8, apexY + 52, 16, 4.4);
+    ctx.fillRect(cx - 11, deckY + 10, 22, 5);
+    ctx.strokeRect(cx - 11, deckY + 10, 22, 5);
+
+    // 斜拉索
+    ctx.strokeStyle = 'rgba(255,255,255,.82)'; ctx.lineWidth = 1.3;
+    for (const side of [-1, 1]) {
+      for (const d of [20, 34, 48, 62, 78]) {
+        ctx.beginPath();
+        ctx.moveTo(cx, apexY + 8 + (78 - d) * 0.34);
+        ctx.lineTo(cx + side * d, deckY - 4);
+        ctx.stroke();
+      }
+    }
+    // 塔腿
+    drawLeg(-1);
+    drawLeg(1);
+
+    // 塔顶桅杆与航标灯
+    ctx.fillStyle = concreteHi;
+    ctx.strokeStyle = 'rgba(52, 60, 60, .5)'; ctx.lineWidth = 1.2;
+    ctx.fillRect(cx - 2, apexY - 28, 4, 30);
+    ctx.strokeRect(cx - 2, apexY - 28, 4, 30);
+    ctx.fillStyle = '#ffd166';
+    ctx.beginPath(); ctx.arc(cx, apexY - 30, 2.6, 0, TAU); ctx.fill();
+  }
+
+  // 潮汕历史文化博览中心（潮博中心）
+  function drawChaoboCenter(cx, baseY, c) {
+    baseY -= 40;
+    const whiteHi = '#fffbf0', whiteMid = '#eee6d2', whiteLow = '#cfc5ad';
+
+    // 台阶基座
+    ctx.fillStyle = vgrad(baseY - 8, baseY + 2, whiteMid, whiteLow);
+    roundRectPath(cx - 78, baseY - 8, 156, 11, 2); ctx.fill();
+    ctx.strokeStyle = c.outline; ctx.lineWidth = 1.2;
+    roundRectPath(cx - 78, baseY - 8, 156, 11, 2); ctx.stroke();
+
+    // 左侧低翼
+    ctx.fillStyle = landmarkGrad(baseY - 50, baseY, c);
+    roundRectPath(cx - 86, baseY - 46, 46, 41, 3); ctx.fill();
+    landmarkWindows(cx - 81, baseY - 40, 36, 28, 5, 3, c, 4);
+    ctx.strokeStyle = c.outline; ctx.lineWidth = 1.4;
+    roundRectPath(cx - 86, baseY - 46, 46, 41, 3); ctx.stroke();
+
+    // 主体玻璃厅
+    const hL = cx - 58, hR = cx + 58, hTop = baseY - 86;
+    const hallPath = () => {
+      ctx.beginPath();
+      ctx.moveTo(hL, baseY - 7);
+      ctx.lineTo(hL, hTop + 18);
+      ctx.quadraticCurveTo(hL, hTop, hL + 20, hTop);
+      ctx.lineTo(hR - 20, hTop);
+      ctx.quadraticCurveTo(hR, hTop, hR, hTop + 18);
+      ctx.lineTo(hR, baseY - 7);
+      ctx.closePath();
+    };
+    ctx.fillStyle = vgrad(hTop, baseY - 7, c.bodyLow, c.body);
+    hallPath(); ctx.fill();
+    ctx.save(); hallPath(); ctx.clip();
+    // 幕墙分格
+    ctx.strokeStyle = c.line; ctx.lineWidth = 1.1;
+    ctx.beginPath();
+    for (let x = hL + 9; x < hR; x += 9.4) { ctx.moveTo(x, hTop); ctx.lineTo(x, baseY); }
+    for (let y = hTop + 13; y < baseY; y += 13) { ctx.moveTo(hL, y); ctx.lineTo(hR, y); }
+    ctx.stroke();
+    // 亮灯格
+    for (let r = 0; r < 6; r++) {
+      for (let q = 0; q < 11; q++) {
+        if (((r * 4 + q * 7 + 3) % 9) === 0) {
+          ctx.fillStyle = c.win;
+          ctx.fillRect(hL + 10 + q * 9.4, hTop + 5 + r * 13, 5.6, 7);
+        }
+      }
+    }
+    // 斜向高光
+    ctx.fillStyle = 'rgba(255,255,255,.14)';
+    poly([[hL, baseY - 7], [hL + 26, hTop], [hL + 44, hTop], [hL + 18, baseY - 7]]);
+    ctx.fill();
+    // 中央拱门
+    ctx.fillStyle = 'rgba(20, 58, 68, .72)';
+    ctx.beginPath();
+    ctx.moveTo(cx - 15, baseY - 7);
+    ctx.lineTo(cx - 15, baseY - 34);
+    ctx.quadraticCurveTo(cx, baseY - 52, cx + 15, baseY - 34);
+    ctx.lineTo(cx + 15, baseY - 7);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(255, 220, 140, .72)';
+    ctx.beginPath();
+    ctx.moveTo(cx - 9, baseY - 7);
+    ctx.lineTo(cx - 9, baseY - 32);
+    ctx.quadraticCurveTo(cx, baseY - 44, cx + 9, baseY - 32);
+    ctx.lineTo(cx + 9, baseY - 7);
+    ctx.closePath(); ctx.fill();
+    ctx.restore();
+    ctx.strokeStyle = c.outline; ctx.lineWidth = 1.5;
+    hallPath(); ctx.stroke();
+
+    // 红色腰线
+    ctx.fillStyle = '#c94b32';
+    ctx.fillRect(hL - 2, hTop - 3, hR - hL + 4, 8);
+    ctx.fillStyle = 'rgba(255,255,255,.25)';
+    ctx.fillRect(hL - 2, hTop - 3, hR - hL + 4, 1.6);
+
+    // 大屋顶（潮汕大厝飞檐）
+    const roofPath = () => {
+      ctx.beginPath();
+      ctx.moveTo(cx - 70, baseY - 92);
+      ctx.lineTo(cx - 78, baseY - 108);
+      ctx.quadraticCurveTo(cx - 44, baseY - 138, cx - 6, baseY - 152);
+      ctx.quadraticCurveTo(cx + 30, baseY - 134, cx + 62, baseY - 114);
+      ctx.quadraticCurveTo(cx + 82, baseY - 114, cx + 100, baseY - 132);
+      ctx.quadraticCurveTo(cx + 90, baseY - 100, cx + 58, baseY - 92);
+      ctx.quadraticCurveTo(cx - 8, baseY - 87, cx - 70, baseY - 92);
+      ctx.closePath();
+    };
+    ctx.fillStyle = vgrad(baseY - 152, baseY - 88, whiteHi, whiteMid);
+    roofPath(); ctx.fill();
+    ctx.strokeStyle = c.outline; ctx.lineWidth = 1.6;
+    roofPath(); ctx.stroke();
+    // 屋脊线
+    ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 2;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(cx - 74, baseY - 108);
+    ctx.quadraticCurveTo(cx - 44, baseY - 133, cx - 6, baseY - 147);
+    ctx.quadraticCurveTo(cx + 30, baseY - 130, cx + 62, baseY - 110);
+    ctx.stroke();
+    // 檐底阴影
+    ctx.fillStyle = 'rgba(120, 100, 70, .16)';
+    ctx.beginPath();
+    ctx.moveTo(cx - 66, baseY - 95);
+    ctx.quadraticCurveTo(cx - 6, baseY - 90, cx + 56, baseY - 95);
+    ctx.quadraticCurveTo(cx - 6, baseY - 86, cx - 66, baseY - 95);
+    ctx.closePath(); ctx.fill();
+    // 飞檐端头暖色
+    ctx.fillStyle = c.accent;
+    ctx.beginPath(); ctx.arc(cx + 99, baseY - 131, 2.2, 0, TAU); ctx.fill();
+  }
+
+  // 汕头经济特区标志雕塑
+  function drawSEZSculpture(cx, baseY, c) {
+    const line = 'rgba(70, 22, 12, .55)';
+
+    // 圆形广场基座
+    ctx.fillStyle = vgrad(baseY - 14, baseY + 2, '#f3ecdc', '#c2b9a3');
+    ctx.beginPath(); ctx.ellipse(cx, baseY - 3, 58, 11, 0, 0, TAU); ctx.fill();
+    ctx.strokeStyle = c.outline; ctx.lineWidth = 1.3; ctx.stroke();
+    ctx.fillStyle = vgrad(baseY - 20, baseY - 4, '#e4dcc8', '#b1a892');
+    ctx.beginPath(); ctx.ellipse(cx, baseY - 10, 42, 8, 0, 0, TAU); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = vgrad(baseY - 26, baseY - 10, '#d7cfba', '#a59c86');
+    ctx.beginPath(); ctx.ellipse(cx, baseY - 16, 28, 6, 0, 0, TAU); ctx.fill(); ctx.stroke();
+
+    // 左侧翼片
+    const leftBlade = () => {
+      ctx.beginPath();
+      ctx.moveTo(cx - 26, baseY - 16);
+      ctx.bezierCurveTo(cx - 50, baseY - 58, cx - 48, baseY - 98, cx - 30, baseY - 132);
+      ctx.bezierCurveTo(cx - 30, baseY - 96, cx - 18, baseY - 58, cx - 4, baseY - 18);
+      ctx.closePath();
+    };
+    ctx.fillStyle = vgrad(baseY - 132, baseY - 16, '#e85a3e', '#a82d1b');
+    leftBlade(); ctx.fill();
+    ctx.strokeStyle = line; ctx.lineWidth = 1.5; leftBlade(); ctx.stroke();
+
+    // 右侧翼片
+    const rightBlade = () => {
+      ctx.beginPath();
+      ctx.moveTo(cx + 2, baseY - 16);
+      ctx.bezierCurveTo(cx + 27, baseY - 34, cx + 40, baseY - 58, cx + 38, baseY - 88);
+      ctx.bezierCurveTo(cx + 26, baseY - 64, cx + 14, baseY - 50, cx - 2, baseY - 34);
+      ctx.closePath();
+    };
+    ctx.fillStyle = vgrad(baseY - 88, baseY - 16, '#ffb347', '#dd7a22');
+    rightBlade(); ctx.fill();
+    ctx.strokeStyle = line; ctx.lineWidth = 1.5; rightBlade(); ctx.stroke();
+
+    // 中央主翼片
+    const mainBlade = () => {
+      ctx.beginPath();
+      ctx.moveTo(cx - 12, baseY - 18);
+      ctx.bezierCurveTo(cx - 22, baseY - 76, cx - 10, baseY - 130, cx + 4, baseY - 174);
+      ctx.bezierCurveTo(cx + 11, baseY - 144, cx + 8, baseY - 92, cx + 14, baseY - 20);
+      ctx.closePath();
+    };
+    ctx.fillStyle = vgrad(baseY - 174, baseY - 18, '#f26a4c', '#b5331d');
+    mainBlade(); ctx.fill();
+    ctx.strokeStyle = line; ctx.lineWidth = 1.6; mainBlade(); ctx.stroke();
+
+    // 高光弧线
+    ctx.strokeStyle = 'rgba(255,255,255,.4)'; ctx.lineWidth = 2; ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(cx - 11, baseY - 34);
+    ctx.bezierCurveTo(cx - 17, baseY - 82, cx - 8, baseY - 126, cx + 2, baseY - 160);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(cx - 27, baseY - 30);
+    ctx.bezierCurveTo(cx - 41, baseY - 62, cx - 41, baseY - 92, cx - 32, baseY - 116);
+    ctx.stroke();
+
+    // 顶部金球
+    ctx.fillStyle = '#ffd166';
+    ctx.strokeStyle = '#8a6516'; ctx.lineWidth = 1.3;
+    ctx.beginPath(); ctx.arc(cx + 4, baseY - 177, 6, 0, TAU); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,.6)';
+    ctx.beginPath(); ctx.arc(cx + 2.2, baseY - 179.4, 1.8, 0, TAU); ctx.fill();
+    // 旗尖
+    ctx.strokeStyle = '#8a6516'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(cx + 4, baseY - 183); ctx.lineTo(cx + 4, baseY - 194); ctx.stroke();
+  }
+
+  // 南澳大桥（跨海长桥）
+  function drawNanaoBridge(cx, baseY, c) {
+    baseY -= 36;
+    const hi = '#f7f3e8', mid = '#d8d2c1', low = '#a59e8c';
+    const deckYat = (x) => baseY - 80 + 32 * Math.pow(x / 106, 2);
+
+    // 海面
+    ctx.fillStyle = vgrad(baseY - 26, baseY + 2, '#62c8e2', '#2b84ad');
+    roundRectPath(cx - 110, baseY - 24, 220, 28, 8); ctx.fill();
+    ctx.strokeStyle = 'rgba(16, 74, 100, .45)'; ctx.lineWidth = 1.3;
+    roundRectPath(cx - 110, baseY - 24, 220, 28, 8); ctx.stroke();
+    // 浪花
+    ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 1.4;
+    for (let i = 0; i < 5; i++) {
+      const wx = cx - 98 + i * 43;
+      const wy = baseY - 14 + (i % 2) * 8;
+      ctx.beginPath();
+      ctx.moveTo(wx, wy);
+      ctx.quadraticCurveTo(wx + 5, wy - 2.6, wx + 10, wy);
+      ctx.quadraticCurveTo(wx + 15, wy + 2.4, wx + 20, wy);
+      ctx.stroke();
+    }
+
+    // 桥墩
+    for (const dx of [-86, -58, -30, 30, 58, 86]) {
+      const topY = deckYat(dx) + 5;
+      ctx.fillStyle = vgrad(topY, baseY - 14, mid, low);
+      ctx.fillRect(cx + dx - 3.4, topY, 6.8, baseY - 14 - topY);
+      ctx.fillStyle = 'rgba(255,255,255,.35)';
+      ctx.fillRect(cx + dx - 3.4, topY, 1.8, baseY - 14 - topY);
+      ctx.strokeStyle = 'rgba(52, 60, 60, .4)'; ctx.lineWidth = 1.1;
+      ctx.strokeRect(cx + dx - 3.4, topY, 6.8, baseY - 14 - topY);
+    }
+
+    // 主塔
+    const pylonBase = baseY - 16, pylonTop = baseY - 156;
+    ctx.fillStyle = vgrad(pylonTop, pylonBase, hi, mid);
+    ctx.beginPath();
+    ctx.moveTo(cx - 7, pylonBase);
+    ctx.lineTo(cx - 3.4, pylonTop);
+    ctx.lineTo(cx + 3.4, pylonTop);
+    ctx.lineTo(cx + 7, pylonBase);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = c.outline; ctx.lineWidth = 1.4; ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,.45)';
+    ctx.fillRect(cx - 4.4, pylonTop + 4, 1.8, pylonBase - pylonTop - 8);
+
+    // 主梁（缓拱）
+    const deckPath = () => {
+      ctx.beginPath();
+      ctx.moveTo(cx - 108, deckYat(-108));
+      for (let x = -108; x <= 108; x += 12) ctx.lineTo(cx + x, deckYat(x));
+      ctx.lineTo(cx + 108, deckYat(108) + 6);
+      for (let x = 108; x >= -108; x -= 12) ctx.lineTo(cx + x, deckYat(x) + 6);
+      ctx.closePath();
+    };
+    ctx.fillStyle = vgrad(baseY - 86, baseY - 40, hi, mid);
+    deckPath(); ctx.fill();
+    ctx.strokeStyle = c.outline; ctx.lineWidth = 1.4;
+    deckPath(); ctx.stroke();
+
+    // 斜拉索
+    ctx.strokeStyle = 'rgba(255,255,255,.82)'; ctx.lineWidth = 1.25;
+    for (const side of [-1, 1]) {
+      for (const d of [16, 28, 42, 58]) {
+        ctx.beginPath();
+        ctx.moveTo(cx, pylonTop + 10 + d * 0.18);
+        ctx.lineTo(cx + side * d, deckYat(side * d) - 1);
+        ctx.stroke();
+      }
+    }
+
+    // 桥面栏杆
+    ctx.strokeStyle = hi; ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    for (let x = -104; x <= 104; x += 8) {
+      ctx.moveTo(cx + x, deckYat(x) - 4);
+      ctx.lineTo(cx + x, deckYat(x));
+    }
+    ctx.stroke();
+    ctx.beginPath();
+    for (let x = -104; x <= 104; x += 8) {
+      const px = cx + x, py = deckYat(x) - 3.6;
+      if (x === -104) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+
+    // 塔顶灯
+    ctx.fillStyle = '#ffd166';
+    ctx.beginPath(); ctx.arc(cx, pylonTop - 2, 2.6, 0, TAU); ctx.fill();
+  }
+
+  // 南澳县青澳湾北回归线标志塔（自然之门）
+  function drawTropicGate(cx, baseY, c) {
+    const marbleHi = '#fffdf6', marbleMid = '#e8e1cf', marbleLow = '#bdb49f';
+
+    // 台阶
+    ctx.fillStyle = vgrad(baseY - 6, baseY + 2, marbleMid, marbleLow);
+    roundRectPath(cx - 56, baseY - 5, 112, 8, 2); ctx.fill();
+    ctx.fillStyle = vgrad(baseY - 12, baseY - 2, marbleHi, marbleMid);
+    roundRectPath(cx - 46, baseY - 11, 92, 9, 2); ctx.fill();
+    ctx.strokeStyle = c.outline; ctx.lineWidth = 1.3;
+    roundRectPath(cx - 46, baseY - 11, 92, 9, 2); ctx.stroke();
+    ctx.strokeStyle = 'rgba(74, 64, 40, .3)'; ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    for (let i = -2; i <= 2; i++) {
+      ctx.moveTo(cx + i * 14 - 4, baseY + 2);
+      ctx.lineTo(cx + i * 14, baseY - 10);
+    }
+    ctx.stroke();
+
+    // 双柱（向内收拢）
+    const pillar = (sign) => {
+      ctx.beginPath();
+      ctx.moveTo(cx + sign * 34, baseY - 10);
+      ctx.quadraticCurveTo(cx + sign * 31, baseY - 80, cx + sign * 17, baseY - 140);
+      ctx.lineTo(cx + sign * 6, baseY - 140);
+      ctx.quadraticCurveTo(cx + sign * 19, baseY - 80, cx + sign * 21, baseY - 10);
+      ctx.closePath();
+    };
+    for (const s of [-1, 1]) {
+      ctx.fillStyle = vgrad(baseY - 140, baseY - 10, marbleHi, marbleMid);
+      pillar(s); ctx.fill();
+      ctx.save(); pillar(s); ctx.clip();
+      ctx.fillStyle = 'rgba(120, 108, 84, .2)';
+      if (s > 0) ctx.fillRect(cx + 17, baseY - 140, 20, 132);
+      else ctx.fillRect(cx - 37, baseY - 140, 20, 132);
+      ctx.restore();
+      ctx.strokeStyle = c.outline; ctx.lineWidth = 1.5;
+      pillar(s); ctx.stroke();
+    }
+
+    // 球体
+    const scy = baseY - 150, sr = 31;
+    ctx.fillStyle = vgrad(scy - sr, scy + sr, '#fffef9', '#d4ccb8');
+    ctx.beginPath(); ctx.arc(cx, scy, sr, 0, TAU); ctx.fill();
+    ctx.save();
+    ctx.beginPath(); ctx.arc(cx, scy, sr - 1, 0, TAU); ctx.clip();
+    // 球面纬线
+    ctx.strokeStyle = 'rgba(120, 108, 84, .22)'; ctx.lineWidth = 1.2;
+    for (const k of [-0.55, 0, 0.55]) {
+      const cy2 = scy + k * sr;
+      const rx = sr * Math.sqrt(1 - k * k);
+      ctx.beginPath(); ctx.ellipse(cx, cy2, rx, sr * 0.17, 0, 0, TAU); ctx.stroke();
+    }
+    // 球面高光
+    ctx.fillStyle = 'rgba(255,255,255,.72)';
+    ctx.beginPath(); ctx.ellipse(cx - 12, scy - 17, 10, 5.5, -0.5, 0, TAU); ctx.fill();
+    ctx.restore();
+    ctx.strokeStyle = c.outline; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.arc(cx, scy, sr, 0, TAU); ctx.stroke();
+
+    // 球心圆孔（夏至日阳光穿过）
+    const holeR = 14.5;
+    ctx.fillStyle = vgrad(scy - holeR, scy + holeR, '#7fd2e6', '#c6f0ea');
+    ctx.beginPath(); ctx.arc(cx, scy, holeR, 0, TAU); ctx.fill();
+    ctx.strokeStyle = c.outline; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.arc(cx, scy, holeR, 0, TAU); ctx.stroke();
+    ctx.strokeStyle = 'rgba(52, 104, 116, .35)'; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.arc(cx, scy, holeR - 1.6, -0.3, Math.PI * 0.9); ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,.65)'; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.arc(cx, scy, holeR - 2.4, Math.PI * 1.02, Math.PI * 1.55); ctx.stroke();
+
+    // 柱脚石座
+    ctx.fillStyle = marbleMid;
+    roundRectPath(cx - 26, baseY - 13, 16, 5, 1.6); ctx.fill();
+    roundRectPath(cx + 10, baseY - 13, 16, 5, 1.6); ctx.fill();
+  }
+
+  /* ---------- 饶平 · 地标 ---------- */
+
+  // 石壁山“粤东一壁”
+  function drawShibiMountain(cx, baseY, c) {
+    baseY -= 14;
+    const outline = 'rgba(74, 42, 22, .55)';
+
+    // 山体轮廓（主峰带平台，右侧次峰）
+    const mountain = () => {
+      ctx.beginPath();
+      ctx.moveTo(cx - 104, baseY + 1);
+      ctx.lineTo(cx - 90, baseY - 34);
+      ctx.lineTo(cx - 74, baseY - 62);
+      ctx.lineTo(cx - 60, baseY - 94);
+      ctx.lineTo(cx - 46, baseY - 110);
+      ctx.lineTo(cx - 36, baseY - 132);
+      ctx.lineTo(cx - 24, baseY - 150);
+      ctx.lineTo(cx - 12, baseY - 158);
+      ctx.lineTo(cx + 8, baseY - 158);
+      ctx.lineTo(cx + 20, baseY - 144);
+      ctx.lineTo(cx + 32, baseY - 124);
+      ctx.lineTo(cx + 46, baseY - 130);
+      ctx.lineTo(cx + 60, baseY - 98);
+      ctx.lineTo(cx + 74, baseY - 68);
+      ctx.lineTo(cx + 88, baseY - 36);
+      ctx.lineTo(cx + 102, baseY + 1);
+      ctx.closePath();
+    };
+    ctx.fillStyle = vgrad(baseY - 158, baseY, '#efdab9', '#bb976f');
+    mountain(); ctx.fill();
+
+    ctx.save(); mountain(); ctx.clip();
+    // 右侧背光面
+    ctx.fillStyle = 'rgba(104, 72, 46, .28)';
+    poly([
+      [cx + 8, baseY - 158], [cx + 20, baseY - 144], [cx + 32, baseY - 124],
+      [cx + 46, baseY - 130], [cx + 60, baseY - 98], [cx + 74, baseY - 68],
+      [cx + 88, baseY - 36], [cx + 102, baseY + 1], [cx + 34, baseY + 1],
+      [cx + 26, baseY - 66], [cx + 14, baseY - 112]
+    ]);
+    ctx.fill();
+    // 正面崖壁高光
+    ctx.fillStyle = 'rgba(255, 248, 228, .42)';
+    poly([
+      [cx - 58, baseY - 72], [cx - 44, baseY - 96], [cx - 34, baseY - 126],
+      [cx - 22, baseY - 148], [cx - 10, baseY - 150], [cx - 14, baseY - 88],
+      [cx - 28, baseY - 20], [cx - 50, baseY - 20]
+    ]);
+    ctx.fill();
+    // 崖壁竖向纹理
+    ctx.strokeStyle = 'rgba(96, 64, 40, .32)'; ctx.lineWidth = 1.5;
+    for (let i = 0; i < 8; i++) {
+      const x = cx - 66 + i * 16;
+      const top = baseY - 118 + (i % 3) * 12;
+      ctx.beginPath();
+      ctx.moveTo(x, top);
+      ctx.quadraticCurveTo(x - 3, baseY - 56, x + 2, baseY - 6);
+      ctx.stroke();
+    }
+    // 山脚草坡
+    ctx.fillStyle = 'rgba(112, 150, 92, .6)';
+    ctx.beginPath();
+    ctx.ellipse(cx - 66, baseY - 2, 46, 22, -0.12, 0, TAU);
+    ctx.ellipse(cx + 68, baseY - 2, 44, 20, 0.12, 0, TAU);
+    ctx.fill();
+    ctx.restore();
+
+    ctx.strokeStyle = outline; ctx.lineWidth = 1.8;
+    mountain(); ctx.stroke();
+
+    // 山脊树丛（成簇的树冠）
+    const tree = (x, y, s, dark) => {
+      ctx.fillStyle = dark ? '#4f7f4c' : '#69985a';
+      ctx.beginPath();
+      ctx.arc(x - s * 0.8, y + s * 0.15, s * 0.72, 0, TAU);
+      ctx.arc(x + s * 0.82, y + s * 0.12, s * 0.68, 0, TAU);
+      ctx.arc(x, y - s * 0.35, s * 0.85, 0, TAU);
+      ctx.fill();
+      ctx.fillStyle = 'rgba(255, 250, 220, .18)';
+      ctx.beginPath();
+      ctx.arc(x - s * 0.25, y - s * 0.55, s * 0.42, 0, TAU);
+      ctx.fill();
+    };
+    tree(cx - 82, baseY - 44, 11, true);
+    tree(cx - 66, baseY - 74, 12, false);
+    tree(cx - 50, baseY - 100, 10, true);
+    tree(cx + 62, baseY - 82, 12, true);
+    tree(cx + 46, baseY - 112, 10, false);
+    tree(cx + 82, baseY - 44, 12, false);
+    tree(cx + 96, baseY - 18, 10, true);
+    tree(cx - 98, baseY - 18, 10, false);
+
+    // 山顶观景亭（坐落在主峰平台）
+    const px = cx - 2, py = baseY - 158;
+    ctx.fillStyle = '#d9cbb0';
+    roundRectPath(px - 16, py - 4, 32, 6, 1.6); ctx.fill();
+    ctx.strokeStyle = outline; ctx.lineWidth = 1.1; ctx.stroke();
+    ctx.fillStyle = '#b4462f';
+    ctx.fillRect(px - 11, py - 17, 3, 13);
+    ctx.fillRect(px - 1.5, py - 17, 3, 13);
+    ctx.fillRect(px + 8, py - 17, 3, 13);
+    // 亭顶
+    ctx.fillStyle = '#2d7d72';
+    ctx.beginPath();
+    ctx.moveTo(px - 24, py - 17);
+    ctx.quadraticCurveTo(px - 15, py - 18.5, px - 8.5, py - 27);
+    ctx.lineTo(px + 8.5, py - 27);
+    ctx.quadraticCurveTo(px + 15, py - 18.5, px + 24, py - 17);
+    ctx.quadraticCurveTo(px + 10, py - 13.5, px, py - 13.5);
+    ctx.quadraticCurveTo(px - 10, py - 13.5, px - 24, py - 17);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(18, 54, 50, .6)'; ctx.lineWidth = 1.2; ctx.stroke();
+    // 宝顶
+    ctx.fillStyle = '#ffd166';
+    ctx.beginPath(); ctx.arc(px, py - 29.5, 2.6, 0, TAU); ctx.fill();
+  }
+
+  // 饶平电视塔
+  function drawRaopingTVTower(cx, baseY, c) {
+    // 山丘
+    ctx.fillStyle = vgrad(baseY - 40, baseY + 2, '#93b371', '#5f8552');
+    ctx.beginPath();
+    ctx.moveTo(cx - 74, baseY + 1);
+    ctx.quadraticCurveTo(cx - 44, baseY - 34, cx - 14, baseY - 36);
+    ctx.lineTo(cx + 14, baseY - 36);
+    ctx.quadraticCurveTo(cx + 44, baseY - 34, cx + 74, baseY + 1);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(40, 64, 32, .5)'; ctx.lineWidth = 1.5; ctx.stroke();
+    // 山坡树丛
+    for (const [dx, r] of [[-48, 9], [-32, 7], [36, 8], [50, 10], [-58, 7]]) {
+      ctx.fillStyle = '#4f7a4a';
+      ctx.beginPath(); ctx.arc(cx + dx, baseY - 8 - r * 0.6, r, 0, TAU); ctx.fill();
+    }
+
+    const y0 = baseY - 34;        // 塔脚
+    const podY = baseY - 142;     // 塔身收口
+    const steel = c.body;
+    const steelHi = c.bodyLow;
+    const line = 'rgba(50, 26, 14, .55)';
+
+    // 塔脚基座
+    ctx.fillStyle = vgrad(y0 - 4, y0 + 6, '#e6d8bd', '#b3a184');
+    roundRectPath(cx - 28, y0 - 3, 56, 9, 3); ctx.fill();
+    ctx.strokeStyle = c.outline; ctx.lineWidth = 1.3;
+    roundRectPath(cx - 28, y0 - 3, 56, 9, 3); ctx.stroke();
+
+    // 下段塔身：外张桁架
+    const legsAt = (y) => {
+      const t = clamp((y0 - y) / (y0 - podY), 0, 1);
+      return 22 - 13 * t;
+    };
+    ctx.strokeStyle = steel; ctx.lineWidth = 2; ctx.lineCap = 'round';
+    let prevW = legsAt(y0);
+    for (let i = 1; i <= 8; i++) {
+      const y = y0 - (y0 - podY) * (i / 8);
+      const yPrev = y0 - (y0 - podY) * ((i - 1) / 8);
+      const w = legsAt(y);
+      // 横撑
+      ctx.beginPath(); ctx.moveTo(cx - w, y); ctx.lineTo(cx + w, y); ctx.stroke();
+      // X 斜撑
+      ctx.beginPath();
+      ctx.moveTo(cx - prevW, yPrev); ctx.lineTo(cx + w, y);
+      ctx.moveTo(cx + prevW, yPrev); ctx.lineTo(cx - w, y);
+      ctx.stroke();
+      prevW = w;
+    }
+    // 主腿
+    ctx.strokeStyle = steel; ctx.lineWidth = 4.2;
+    ctx.beginPath(); ctx.moveTo(cx - 22, y0); ctx.lineTo(cx - 9, podY); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx + 22, y0); ctx.lineTo(cx + 9, podY); ctx.stroke();
+    ctx.strokeStyle = steelHi; ctx.lineWidth = 1.1;
+    ctx.beginPath(); ctx.moveTo(cx - 23.4, y0 - 2); ctx.lineTo(cx - 10.4, podY); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx + 23.4, y0 - 2); ctx.lineTo(cx + 10.4, podY); ctx.stroke();
+
+    // 中部平台
+    ctx.fillStyle = landmarkGrad(podY - 14, podY + 4, c);
+    roundRectPath(cx - 30, podY - 8, 60, 10, 3); ctx.fill();
+    ctx.strokeStyle = c.outline; ctx.lineWidth = 1.4;
+    roundRectPath(cx - 30, podY - 8, 60, 10, 3); ctx.stroke();
+    // 平台窗灯
+    ctx.fillStyle = c.win;
+    for (let i = 0; i < 7; i++) ctx.fillRect(cx - 24 + i * 7, podY - 4.6, 4.2, 3.4);
+    // 观景球环
+    ctx.strokeStyle = steelHi; ctx.lineWidth = 2.8;
+    ctx.beginPath(); ctx.arc(cx, podY - 17, 8, 0, TAU); ctx.stroke();
+    ctx.strokeStyle = steel; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.arc(cx, podY - 17, 8, 0, TAU); ctx.stroke();
+
+    // 上段桅杆
+    const mastTop = baseY - 204;
+    const mast = () => {
+      ctx.beginPath();
+      ctx.moveTo(cx - 6, podY - 22);
+      ctx.lineTo(cx - 1.8, mastTop);
+      ctx.lineTo(cx + 1.8, mastTop);
+      ctx.lineTo(cx + 6, podY - 22);
+      ctx.closePath();
+    };
+    ctx.fillStyle = steel; mast(); ctx.fill();
+    ctx.strokeStyle = line; ctx.lineWidth = 1.2; mast(); ctx.stroke();
+    // 桅杆分节
+    ctx.strokeStyle = 'rgba(255, 236, 210, .4)'; ctx.lineWidth = 1.1;
+    for (let k = 0; k < 3; k++) {
+      const y = podY - 40 - k * 16;
+      const t = (podY - 22 - y) / (podY - 22 - mastTop);
+      const w = 6 - 4.2 * t;
+      ctx.beginPath(); ctx.moveTo(cx - w, y); ctx.lineTo(cx + w, y); ctx.stroke();
+    }
+    // 航空灯
+    ctx.fillStyle = c.accent;
+    ctx.beginPath(); ctx.arc(cx, podY - 17, 2.2, 0, TAU); ctx.fill();
+    ctx.fillStyle = '#ff6b5a';
+    ctx.beginPath(); ctx.arc(cx, mastTop - 2, 2.6, 0, TAU); ctx.fill();
+    // 顶部天线针
+    ctx.strokeStyle = steel; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.moveTo(cx, mastTop); ctx.lineTo(cx, mastTop - 16); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx - 5, mastTop + 16); ctx.lineTo(cx + 5, mastTop + 16); ctx.stroke();
+  }
+
+  // 黄冈丁未革命纪念塑像纪念碑
+  function drawDingweiMonument(cx, baseY, c) {
+    baseY -= 38;
+    const stHi = '#f4eddc', stMid = '#d8cfb8', stLow = '#ada28a';
+    const bronze = '#8a5a2e', bronzeHi = '#c99055', bronzeLine = 'rgba(46, 26, 10, .6)';
+
+    // 三级台阶
+    ctx.fillStyle = vgrad(baseY - 6, baseY + 2, stMid, stLow);
+    roundRectPath(cx - 52, baseY - 5, 104, 8, 2); ctx.fill();
+    ctx.fillStyle = vgrad(baseY - 11, baseY - 1, stHi, stMid);
+    roundRectPath(cx - 42, baseY - 10, 84, 8, 2); ctx.fill();
+    ctx.fillStyle = vgrad(baseY - 16, baseY - 6, stHi, stMid);
+    roundRectPath(cx - 32, baseY - 15, 64, 8, 2); ctx.fill();
+    ctx.strokeStyle = c.outline; ctx.lineWidth = 1.2;
+    roundRectPath(cx - 32, baseY - 15, 64, 8, 2); ctx.stroke();
+
+    // 碑座
+    const pTop = baseY - 66;
+    ctx.fillStyle = vgrad(pTop, baseY - 14, stHi, stMid);
+    roundRectPath(cx - 24, pTop, 48, 53, 3); ctx.fill();
+    ctx.strokeStyle = c.outline; ctx.lineWidth = 1.5;
+    roundRectPath(cx - 24, pTop, 48, 53, 3); ctx.stroke();
+    // 线脚
+    ctx.fillStyle = stLow;
+    ctx.fillRect(cx - 27, pTop - 4, 54, 5);
+    ctx.strokeStyle = c.outline; ctx.lineWidth = 1.2; ctx.strokeRect(cx - 27, pTop - 4, 54, 5);
+    ctx.fillStyle = 'rgba(255,255,255,.4)'; ctx.fillRect(cx - 27, pTop - 4, 54, 1.4);
+    // 碑文石板（无文字）
+    ctx.fillStyle = '#fbf6e8';
+    roundRectPath(cx - 16, pTop + 9, 32, 26, 2); ctx.fill();
+    ctx.strokeStyle = 'rgba(110, 94, 64, .5)'; ctx.lineWidth = 1.1;
+    roundRectPath(cx - 16, pTop + 9, 32, 26, 2); ctx.stroke();
+    ctx.fillStyle = 'rgba(110, 94, 64, .26)';
+    for (let i = 0; i < 3; i++) ctx.fillRect(cx - 10 + i * 8, pTop + 14, 4, 16);
+    ctx.fillStyle = c.accent;
+    ctx.beginPath(); ctx.arc(cx, pTop + 31, 2.2, 0, TAU); ctx.fill();
+
+    // 方尖碑身
+    const shaftBase = pTop - 4;
+    const shaftTop = baseY - 158;
+    const shaft = () => {
+      ctx.beginPath();
+      ctx.moveTo(cx - 14, shaftBase);
+      ctx.lineTo(cx - 7, shaftTop);
+      ctx.lineTo(cx + 7, shaftTop);
+      ctx.lineTo(cx + 14, shaftBase);
+      ctx.closePath();
+    };
+    ctx.fillStyle = vgrad(shaftTop, shaftBase, stHi, stMid);
+    shaft(); ctx.fill();
+    ctx.save(); shaft(); ctx.clip();
+    ctx.fillStyle = 'rgba(120, 104, 74, .22)';
+    poly([[cx + 2, shaftTop], [cx + 7, shaftTop], [cx + 14, shaftBase], [cx + 7, shaftBase]]);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.5)';
+    poly([[cx - 11, shaftBase], [cx - 5.4, shaftTop], [cx - 3.4, shaftTop], [cx - 8, shaftBase]]);
+    ctx.fill();
+    ctx.restore();
+    ctx.strokeStyle = c.outline; ctx.lineWidth = 1.5; shaft(); ctx.stroke();
+
+    // 碑顶
+    const capY = shaftTop;
+    ctx.fillStyle = vgrad(capY - 14, capY, stHi, stMid);
+    ctx.beginPath();
+    ctx.moveTo(cx - 10, capY + 1);
+    ctx.lineTo(cx - 4, capY - 9);
+    ctx.lineTo(cx + 4, capY - 9);
+    ctx.lineTo(cx + 10, capY + 1);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = c.outline; ctx.lineWidth = 1.4; ctx.stroke();
+    // 碑顶红徽
+    ctx.fillStyle = '#c8452c';
+    ctx.beginPath(); ctx.arc(cx, capY - 12, 4.6, 0, TAU); ctx.fill();
+    ctx.strokeStyle = c.outline; ctx.lineWidth = 1.2; ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,.45)';
+    ctx.beginPath(); ctx.arc(cx - 1.4, capY - 13.4, 1.4, 0, TAU); ctx.fill();
+
+    // ---- 前方革命者群像 ----
+    const gx = cx - 62;
+    const gy = baseY - 30;
+    // 塑像基座
+    ctx.fillStyle = vgrad(baseY - 30, baseY + 2, stHi, stLow);
+    roundRectPath(gx - 22, baseY - 30, 44, 33, 3); ctx.fill();
+    ctx.strokeStyle = c.outline; ctx.lineWidth = 1.4;
+    roundRectPath(gx - 22, baseY - 30, 44, 33, 3); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,.35)';
+    ctx.fillRect(gx - 19, baseY - 27, 38, 2);
+
+    const figure = (x, h, lean) => {
+      // 腿
+      ctx.fillStyle = bronze;
+      ctx.beginPath();
+      ctx.moveTo(x - 5, gy);
+      ctx.lineTo(x - 3.6 - lean, gy - h * 0.48);
+      ctx.lineTo(x + 3.6 - lean, gy - h * 0.48);
+      ctx.lineTo(x + 5.4, gy);
+      ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = bronzeLine; ctx.lineWidth = 1.1; ctx.stroke();
+      // 躯干
+      ctx.fillStyle = vgrad(gy - h, gy, bronzeHi, bronze);
+      roundRectPath(x - 5.6 - lean * 0.7, gy - h * 0.84, 11.2, h * 0.42, 3); ctx.fill();
+      ctx.strokeStyle = bronzeLine; ctx.stroke();
+      // 头
+      ctx.fillStyle = bronzeHi;
+      ctx.beginPath(); ctx.arc(x - lean * 0.9, gy - h * 0.92, 4.6, 0, TAU); ctx.fill();
+      ctx.strokeStyle = bronzeLine; ctx.stroke();
+      // 革命军帽
+      ctx.fillStyle = bronze;
+      roundRectPath(x - 6.4 - lean * 0.9, gy - h * 0.92 - 6.6, 12.8, 4.2, 1.6); ctx.fill();
+      ctx.strokeStyle = bronzeLine; ctx.lineWidth = 1; ctx.stroke();
+    };
+    // 旗杆
+    const poleX = gx - 13;
+    ctx.strokeStyle = bronze; ctx.lineWidth = 2.2; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(gx - 10, gy); ctx.lineTo(poleX - 1, gy - 62); ctx.stroke();
+    // 群像
+    figure(gx + 12, 34, -0.6);
+    figure(gx - 7, 40, 0.4);
+    // 举旗手臂
+    ctx.strokeStyle = bronze; ctx.lineWidth = 3.4;
+    ctx.beginPath(); ctx.moveTo(gx - 9, gy - 26); ctx.lineTo(gx - 12, gy - 41); ctx.stroke();
+    // 飘扬红旗
+    const fx = poleX - 1, fy = gy - 66;
+    ctx.fillStyle = vgrad(fy - 6, fy + 18, '#e0553a', '#b2331f');
+    ctx.strokeStyle = 'rgba(70, 20, 12, .55)'; ctx.lineWidth = 1.3;
+    ctx.beginPath();
+    ctx.moveTo(fx, fy + 2);
+    ctx.bezierCurveTo(fx + 12, fy - 4, fx + 20, fy + 6, fx + 30, fy + 1);
+    ctx.lineTo(fx + 28, fy + 15);
+    ctx.bezierCurveTo(fx + 19, fy + 19, fx + 12, fy + 10, fx, fy + 16);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,.24)';
+    ctx.fillRect(fx + 2, fy + 3, 24, 1.6);
+  }
+
+  // 道韵楼（八角土楼）
+  function drawDaoyunLou(cx, baseY, c) {
+    baseY -= 30;
+    const wallHi = '#eed3a5', wallMid = '#d6a973', wallLow = '#ab7d4d';
+    const roofHi = '#a39a8e', roofMid = '#7f766b', roofLow = '#585047';
+    const wallTop = baseY - 108;
+    const roofCy = wallTop - 13;
+
+    // 台基
+    ctx.fillStyle = vgrad(baseY - 8, baseY + 2, '#d9c7a4', '#b09973');
+    roundRectPath(cx - 82, baseY - 6, 164, 9, 3); ctx.fill();
+    ctx.strokeStyle = c.outline; ctx.lineWidth = 1.3;
+    roundRectPath(cx - 82, baseY - 6, 164, 9, 3); ctx.stroke();
+
+    // 夯土墙体（下宽上略收）
+    const wallPath = () => {
+      ctx.beginPath();
+      ctx.moveTo(cx - 74, baseY - 4);
+      ctx.lineTo(cx - 66, wallTop);
+      ctx.lineTo(cx + 66, wallTop);
+      ctx.lineTo(cx + 74, baseY - 4);
+      ctx.closePath();
+    };
+    ctx.fillStyle = vgrad(wallTop, baseY - 4, wallHi, wallLow);
+    wallPath(); ctx.fill();
+    ctx.save(); wallPath(); ctx.clip();
+    // 夯土层纹理
+    ctx.strokeStyle = 'rgba(120, 78, 38, .2)'; ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    for (let y = wallTop + 10; y < baseY; y += 12) { ctx.moveTo(cx - 76, y); ctx.lineTo(cx + 76, y); }
+    ctx.stroke();
+    // 三排小窗
+    for (let row = 0; row < 3; row++) {
+      for (let i = 0; i < 9; i++) {
+        const wx = cx - 55 + i * 13.4 + row * 2.2;
+        const wy = wallTop + 18 + row * 24;
+        ctx.fillStyle = 'rgba(58, 34, 16, .66)';
+        roundRectPath(wx, wy, 4.8, 6.6, 1.6); ctx.fill();
+        ctx.fillStyle = 'rgba(255, 226, 160, .5)';
+        ctx.fillRect(wx + 0.9, wy + 1, 1.4, 4.2);
+      }
+    }
+    // 侧光与檐下阴影
+    ctx.fillStyle = 'rgba(255, 247, 226, .22)';
+    ctx.fillRect(cx - 76, wallTop, 26, baseY - wallTop);
+    ctx.fillStyle = 'rgba(60, 36, 18, .16)';
+    ctx.fillRect(cx - 76, wallTop, 152, 14);
+    ctx.restore();
+    ctx.strokeStyle = c.outline; ctx.lineWidth = 1.6; wallPath(); ctx.stroke();
+
+    // 石拱大门
+    ctx.fillStyle = '#d9cdb6';
+    ctx.beginPath();
+    ctx.moveTo(cx - 16, baseY - 4);
+    ctx.lineTo(cx - 16, baseY - 42);
+    ctx.quadraticCurveTo(cx, baseY - 64, cx + 16, baseY - 42);
+    ctx.lineTo(cx + 16, baseY - 4);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(60, 36, 18, .6)'; ctx.lineWidth = 1.4; ctx.stroke();
+    ctx.fillStyle = '#4a3220';
+    ctx.beginPath();
+    ctx.moveTo(cx - 10, baseY - 4);
+    ctx.lineTo(cx - 10, baseY - 40);
+    ctx.quadraticCurveTo(cx, baseY - 56, cx + 10, baseY - 40);
+    ctx.lineTo(cx + 10, baseY - 4);
+    ctx.closePath(); ctx.fill();
+    // 门内暖光
+    ctx.fillStyle = 'rgba(255, 204, 120, .62)';
+    ctx.beginPath();
+    ctx.moveTo(cx - 4.4, baseY - 6);
+    ctx.lineTo(cx - 4.4, baseY - 37);
+    ctx.quadraticCurveTo(cx, baseY - 46, cx + 4.4, baseY - 37);
+    ctx.lineTo(cx + 4.4, baseY - 6);
+    ctx.closePath(); ctx.fill();
+    // 门楣红匾
+    ctx.fillStyle = '#c8452c';
+    roundRectPath(cx - 14, baseY - 63, 28, 6.4, 1.6); ctx.fill();
+    ctx.strokeStyle = 'rgba(60, 36, 18, .65)'; ctx.lineWidth = 1.1; ctx.stroke();
+    ctx.fillStyle = '#ffd166';
+    ctx.fillRect(cx - 9.5, baseY - 60.4, 19, 1.3);
+
+    // 环形瓦顶：檐口厚度
+    ctx.fillStyle = roofLow;
+    ctx.beginPath(); ctx.ellipse(cx, roofCy + 6, 80, 24, 0, 0, TAU); ctx.fill();
+    ctx.strokeStyle = c.outline; ctx.lineWidth = 1.6; ctx.stroke();
+    // 瓦面
+    ctx.fillStyle = vgrad(roofCy - 24, roofCy + 24, roofHi, roofMid);
+    ctx.beginPath(); ctx.ellipse(cx, roofCy, 80, 24, 0, 0, TAU); ctx.fill();
+    ctx.strokeStyle = c.outline; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.save();
+    ctx.beginPath(); ctx.ellipse(cx, roofCy, 79, 23.4, 0, 0, TAU); ctx.clip();
+    // 放射瓦垄
+    ctx.strokeStyle = 'rgba(255,255,255,.17)'; ctx.lineWidth = 1.2;
+    for (let i = 0; i < 40; i++) {
+      const a = (i / 40) * TAU;
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(a) * 42, roofCy - 2 + Math.sin(a) * 10);
+      ctx.lineTo(cx + Math.cos(a) * 82, roofCy + Math.sin(a) * 25);
+      ctx.stroke();
+    }
+    // 檐下投影
+    ctx.strokeStyle = 'rgba(30, 20, 12, .32)'; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.ellipse(cx, roofCy + 4, 79, 23, 0, 0.15, Math.PI - 0.15); ctx.stroke();
+    ctx.restore();
+
+    // 内院
+    ctx.fillStyle = vgrad(roofCy - 12, roofCy + 10, '#b88d5a', '#e3cfa8');
+    ctx.beginPath(); ctx.ellipse(cx, roofCy - 2, 42, 11, 0, 0, TAU); ctx.fill();
+    ctx.strokeStyle = 'rgba(40, 26, 14, .6)'; ctx.lineWidth = 1.4; ctx.stroke();
+    // 祖堂小屋
+    ctx.fillStyle = '#8d6a48';
+    roundRectPath(cx - 17, roofCy - 8, 34, 9.5, 2); ctx.fill();
+    ctx.fillStyle = '#6c6359';
+    ctx.beginPath(); ctx.ellipse(cx, roofCy - 8, 20, 4.8, 0, Math.PI, TAU); ctx.fill();
+    ctx.strokeStyle = 'rgba(40, 26, 14, .5)'; ctx.lineWidth = 1; ctx.stroke();
+    // 内环高光
+    ctx.strokeStyle = 'rgba(255,255,255,.34)'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.ellipse(cx, roofCy - 2, 43.5, 12, 0, Math.PI * 0.1, Math.PI * 0.9); ctx.stroke();
+  }
+
+  // 唐商广场
+  function drawTangshangPlaza(cx, baseY, c) {
+    baseY -= 42;
+    const tower = (tx, tw, top, seed) => {
+      ctx.fillStyle = landmarkGrad(top, baseY, c);
+      roundRectPath(tx, top, tw, baseY - top, 4); ctx.fill();
+      landmarkWindows(tx + 4, top + 8, tw - 8, baseY - top - 20,
+        Math.max(3, Math.round(tw / 8)), Math.round((baseY - top) / 13), c, seed);
+      // 玻璃高光
+      ctx.fillStyle = 'rgba(255,255,255,.16)';
+      poly([
+        [tx + 3, baseY], [tx + tw * 0.3, top + 3],
+        [tx + tw * 0.46, top + 3], [tx + tw * 0.3, baseY]
+      ]);
+      ctx.fill();
+      ctx.strokeStyle = c.outline; ctx.lineWidth = 1.5;
+      roundRectPath(tx, top, tw, baseY - top, 4); ctx.stroke();
+      // 塔冠
+      ctx.fillStyle = c.body;
+      roundRectPath(tx - 2.5, top - 6, tw + 5, 8, 3); ctx.fill();
+      ctx.strokeStyle = c.outline; ctx.lineWidth = 1.3;
+      roundRectPath(tx - 2.5, top - 6, tw + 5, 8, 3); ctx.stroke();
+      ctx.fillStyle = c.accent;
+      ctx.beginPath(); ctx.arc(tx + tw / 2, top - 8, 2.2, 0, TAU); ctx.fill();
+    };
+    tower(cx - 46, 32, baseY - 172, 3);
+    tower(cx + 8, 38, baseY - 140, 6);
+
+    // 商业裙楼
+    const mTop = baseY - 58;
+    ctx.fillStyle = landmarkGrad(mTop, baseY, c);
+    roundRectPath(cx - 74, mTop, 146, 60, 5); ctx.fill();
+    ctx.save();
+    roundRectPath(cx - 74, mTop, 146, 60, 5); ctx.clip();
+    // 幕墙分格
+    ctx.strokeStyle = c.line; ctx.lineWidth = 1.1;
+    ctx.beginPath();
+    for (let x = cx - 66; x < cx + 72; x += 11) { ctx.moveTo(x, mTop + 8); ctx.lineTo(x, baseY); }
+    for (let y = mTop + 18; y < baseY; y += 13) { ctx.moveTo(cx - 74, y); ctx.lineTo(cx + 72, y); }
+    ctx.stroke();
+    // 彩色大屏（无文字）
+    ctx.fillStyle = vgrad(mTop + 13, mTop + 38, '#5bd0ff', '#ff7a9c');
+    roundRectPath(cx - 62, mTop + 13, 34, 24, 3); ctx.fill();
+    ctx.fillStyle = 'rgba(255, 220, 120, .65)';
+    poly([[cx - 62, mTop + 37], [cx - 50, mTop + 13], [cx - 42, mTop + 13], [cx - 54, mTop + 37]]);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.35)';
+    ctx.fillRect(cx - 58, mTop + 16, 26, 2);
+    // 亮灯窗格
+    for (let r = 0; r < 3; r++) {
+      for (let q = 0; q < 9; q++) {
+        if (((r * 3 + q * 5 + 2) % 7) === 0) {
+          ctx.fillStyle = c.win;
+          ctx.fillRect(cx - 22 + q * 10.4, mTop + 13 + r * 13, 6, 7);
+        }
+      }
+    }
+    ctx.restore();
+    ctx.strokeStyle = c.outline; ctx.lineWidth = 1.5;
+    roundRectPath(cx - 74, mTop, 146, 60, 5); ctx.stroke();
+
+    // 顶冠雨棚（白色飘带）
+    ctx.fillStyle = vgrad(mTop - 16, mTop + 4, '#fffbf0', '#e6dcc4');
+    ctx.beginPath();
+    ctx.moveTo(cx - 82, mTop - 2);
+    ctx.quadraticCurveTo(cx - 40, mTop - 16, cx + 6, mTop - 8);
+    ctx.quadraticCurveTo(cx + 46, mTop - 2, cx + 80, mTop - 12);
+    ctx.lineTo(cx + 80, mTop - 3);
+    ctx.quadraticCurveTo(cx + 42, mTop + 6, cx + 4, mTop + 1);
+    ctx.quadraticCurveTo(cx - 40, mTop - 5, cx - 82, mTop + 6);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = c.outline; ctx.lineWidth = 1.4; ctx.stroke();
+    // 灯带
+    ctx.strokeStyle = c.accent; ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.moveTo(cx - 78, mTop + 2.4);
+    ctx.quadraticCurveTo(cx - 40, mTop - 8, cx + 4, mTop - 2);
+    ctx.quadraticCurveTo(cx + 42, mTop + 2.6, cx + 76, mTop - 8.4);
+    ctx.stroke();
+
+    // 入口门厅
+    ctx.fillStyle = 'rgba(18, 44, 54, .78)';
+    ctx.beginPath();
+    ctx.moveTo(cx - 26, baseY);
+    ctx.lineTo(cx - 26, baseY - 26);
+    ctx.quadraticCurveTo(cx - 4, baseY - 40, cx + 18, baseY - 26);
+    ctx.lineTo(cx + 18, baseY);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = c.accent; ctx.lineWidth = 1.8; ctx.stroke();
+    ctx.fillStyle = 'rgba(255, 206, 110, .6)';
+    ctx.beginPath();
+    ctx.moveTo(cx - 20, baseY);
+    ctx.lineTo(cx - 20, baseY - 24);
+    ctx.quadraticCurveTo(cx - 4, baseY - 34, cx + 12, baseY - 24);
+    ctx.lineTo(cx + 12, baseY);
+    ctx.closePath(); ctx.fill();
+
+    // 台阶
+    ctx.fillStyle = '#e9e0cc';
+    roundRectPath(cx - 86, baseY - 4, 170, 6, 2); ctx.fill();
+    ctx.strokeStyle = c.outline; ctx.lineWidth = 1.2;
+    roundRectPath(cx - 86, baseY - 4, 170, 6, 2); ctx.stroke();
+  }
+
   const CITIES = {
     guangzhou: {
       name: '广州',
       en: 'GUANGZHOU',
-      lmWidth: 1160,
+      lmWidth: 2300,
       sky: ['#2f8fd0', '#5fbde8', '#a5e0ef', '#f4efd3', '#ffe1a8'],
       sun: {
         glow: 'rgba(255,236,170,.74)', mid: 'rgba(255,236,160,.22)',
@@ -1393,20 +3179,20 @@
       bush: { base: '#2f8a6c', tones: ['#358f72', '#3a9678'], lights: ['#46a283', '#3f9b7c'] },
       landmark: {
         body: '#3d8b99', bodyLow: '#5ba6ae', line: 'rgba(255,255,255,.24)',
-        win: 'rgba(255,222,150,.82)', accent: '#ffd489', outline: 'rgba(18,64,76,.22)',
-        labelBg: 'rgba(255,251,238,.88)', labelLine: 'rgba(30,88,98,.35)', labelText: '#1c5763'
+        win: 'rgba(255,222,150,.82)', accent: '#ffd489', outline: 'rgba(18,64,76,.22)'
       },
       landmarks: [
-        { x: 90, h: 262, label: '广州塔 · 小蛮腰', draw: drawCantonTower },
-        { x: 382, h: 214, label: '中信广场', draw: drawCiticPlaza },
-        { x: 640, h: 234, label: '广州国际金融中心', draw: drawGuangzhouIFC },
-        { x: 858, h: 238, label: '周大福金融中心', draw: drawCTF }
+        { x: 150, draw: drawCantonTower },        // 广州塔 · 小蛮腰
+        { x: 610, draw: drawFiveRamsHall },       // 五羊石像及中山纪念堂
+        { x: 1070, draw: drawZhujiangTwins },     // 珠江新城双塔（西塔 + 东塔）
+        { x: 1530, draw: drawBaietanMixC },       // 广州白鹅潭万象城
+        { x: 1990, draw: drawCiticPlaza }         // 中信大厦（中信广场）
       ]
     },
     shenzhen: {
       name: '深圳',
       en: 'SHENZHEN',
-      lmWidth: 1140,
+      lmWidth: 3680,
       sky: ['#2a74cf', '#4fa8e8', '#93d6f2', '#d9f1ef', '#eef8dc'],
       sun: {
         glow: 'rgba(228,248,255,.68)', mid: 'rgba(196,240,255,.2)',
@@ -1419,14 +3205,71 @@
       bush: { base: '#2f857f', tones: ['#348c85', '#39948d'], lights: ['#45a39b', '#3e9c94'] },
       landmark: {
         body: '#345f9c', bodyLow: '#4a7bb5', line: 'rgba(255,255,255,.24)',
-        win: 'rgba(255,224,138,.82)', accent: '#ffe08a', outline: 'rgba(18,48,88,.24)',
-        labelBg: 'rgba(245,252,255,.88)', labelLine: 'rgba(28,68,119,.38)', labelText: '#1c4477'
+        win: 'rgba(255,224,138,.82)', accent: '#ffe08a', outline: 'rgba(18,48,88,.24)'
       },
       landmarks: [
-        { x: 92, h: 260, label: '平安金融中心', draw: drawPingAn },
-        { x: 372, h: 226, label: '京基100', draw: drawKK100 },
-        { x: 628, h: 206, label: '华润大厦 · 春笋', draw: drawSpringBamboo },
-        { x: 848, h: 212, label: '地王大厦', draw: drawDiwang }
+        { x: 150, draw: drawPingAn },             // 平安国际金融中心
+        { x: 610, draw: drawUniversiade },        // 大运中心
+        { x: 1070, draw: drawKK100 },             // 京基100大厦
+        { x: 1530, draw: drawHualianClock },      // 华联大厦（大钟楼）
+        { x: 1990, draw: drawGalaxyTwin },        // 深圳星河双子塔
+        { x: 2450, draw: drawGuomao },            // 国贸大厦
+        { x: 2910, draw: drawSpringBamboo },      // 华润大厦（春笋）
+        { x: 3370, draw: drawDiwang }             // 地王大厦
+      ]
+    },
+    shantou: {
+      name: '汕头',
+      en: 'SHANTOU',
+      lmWidth: 2760,
+      sky: ['#0f8fbf', '#3fc0dd', '#9de9e2', '#fdf0cf', '#ffd9a6'],
+      sun: {
+        glow: 'rgba(255,243,196,.76)', mid: 'rgba(255,235,170,.22)',
+        core: '#fff5b8', inner: '#fffce3'
+      },
+      far: { body: '#8fd8d4', win: 'rgba(226,252,248,.42)', lit: 'rgba(255,246,201,.62)' },
+      near: { body: '#4fb4ab', win: 'rgba(198,241,233,.34)', lit: 'rgba(255,246,200,.48)' },
+      hill1: '#7ccfc0',
+      hill2: '#4eb09e',
+      bush: { base: '#2f8f74', tones: ['#32957a', '#379d81'], lights: ['#49ad90', '#41a58a'] },
+      landmark: {
+        body: '#2f7f99', bodyLow: '#55a6b8', line: 'rgba(255,255,255,.26)',
+        win: 'rgba(255,234,170,.85)', accent: '#ffd27a', outline: 'rgba(14,62,76,.3)'
+      },
+      landmarks: [
+        { x: 150, draw: drawXiaogongyuanPavilion }, // 小公园中山纪念亭
+        { x: 610, draw: drawSEZSculpture },         // 特区标志雕塑
+        { x: 1070, draw: drawTropicGate },          // 北回归线标志塔（自然之门）
+        { x: 1530, draw: drawChaoboCenter },        // 潮汕历史文化博览中心
+        { x: 1990, draw: drawBayBridge },           // 海湾大桥
+        { x: 2450, draw: drawNanaoBridge }          // 南澳大桥
+      ]
+    },
+    raoping: {
+      name: '饶平',
+      en: 'RAOPING',
+      lmWidth: 2300,
+      town: true,
+      sky: ['#2b6aa6', '#5e9bd0', '#e8c59c', '#ffd8a2', '#ffeac2'],
+      sun: {
+        glow: 'rgba(255,218,145,.8)', mid: 'rgba(255,200,120,.24)',
+        core: '#ffe8a8', inner: '#fff7dc'
+      },
+      far: { body: '#c9b59f', win: 'rgba(255,247,232,.42)', lit: 'rgba(255,236,170,.6)' },
+      near: { body: '#9d8f7c', win: 'rgba(255,238,214,.34)', lit: 'rgba(255,238,185,.5)' },
+      hill1: '#a9b57c',
+      hill2: '#829e63',
+      bush: { base: '#4f8a56', tones: ['#558f5c', '#5c9662'], lights: ['#6da875', '#65a06e'] },
+      landmark: {
+        body: '#9a543a', bodyLow: '#bf7a50', line: 'rgba(255,240,220,.24)',
+        win: 'rgba(255,229,150,.85)', accent: '#ffd67e', outline: 'rgba(64,28,14,.32)'
+      },
+      landmarks: [
+        { x: 150, draw: drawShibiMountain },       // 石壁山 · 粤东一壁
+        { x: 610, draw: drawDaoyunLou },           // 道韵楼
+        { x: 1070, draw: drawRaopingTVTower },     // 饶平电视塔
+        { x: 1530, draw: drawTangshangPlaza },     // 唐商广场
+        { x: 1990, draw: drawDingweiMonument }     // 黄冈丁未革命塑像纪念碑
       ]
     }
   };
@@ -1605,7 +3448,7 @@
     newBestBadge.classList.remove('show');
     setOverlay(startOverlay, true);
     blurActiveButton();
-    srStatus.textContent = 'Choose a city map, then start flying.';
+    srStatus.textContent = '选择城市，然后开始飞行。';
   }
 
   function beginFlight() {
@@ -1624,7 +3467,7 @@
     bird.wingKick = 1;
     bird.rot = -0.3;
     sfx.flap();
-    srStatus.textContent = 'Game started. Tap, click, or press Space to flap.';
+    srStatus.textContent = '游戏开始。轻点、点击或按空格拍翅。';
   }
 
   function flap() {
@@ -1731,7 +3574,7 @@
     sfx.hit();
     if (reason === 'ground') sfx.thud();
 
-    srStatus.textContent = 'Game over. Score ' + score + '. Best ' + best + '. Tap or press Space to play again.';
+    srStatus.textContent = '游戏结束。本局得分 ' + score + ' 分，最高分 ' + best + ' 分。轻点或按空格再来一局。';
 
     window.setTimeout(() => {
       if (state === 'over' && overToken === token) showGameOverUI();
@@ -1743,17 +3586,17 @@
     finalBest.textContent = String(best);
 
     let tier = 'none';
-    let label = 'No medal yet — keep flapping!';
-    if (score >= 40) { tier = 'platinum'; label = 'Platinum medal — unstoppable!'; }
-    else if (score >= 30) { tier = 'gold'; label = 'Gold medal — sky legend!'; }
-    else if (score >= 20) { tier = 'silver'; label = 'Silver medal — smooth moves!'; }
-    else if (score >= 10) { tier = 'bronze'; label = 'Bronze medal — nice flying!'; }
+    let label = '暂无奖牌，继续加油！';
+    if (score >= 40) { tier = 'platinum'; label = '铂金奖牌 · 势不可挡！'; }
+    else if (score >= 30) { tier = 'gold'; label = '金牌 · 天空传奇！'; }
+    else if (score >= 20) { tier = 'silver'; label = '银牌 · 飞得真稳！'; }
+    else if (score >= 10) { tier = 'bronze'; label = '铜牌 · 飞得不错！'; }
 
     medal.dataset.tier = tier;
     medalLabel.textContent = label;
     newBestBadge.classList.toggle('show', newBest && score > 0);
     setOverlay(overOverlay, true);
-    overCard.setAttribute('aria-label', 'Game over. Score ' + score + '. Best ' + best + '. ' + label);
+    overCard.setAttribute('aria-label', '游戏结束。本局得分 ' + score + ' 分，最高分 ' + best + ' 分。' + label);
   }
 
   /* ============================================================
@@ -1762,7 +3605,7 @@
   function advanceScenery(speed, dt) {
     scroll.clouds += speed * 0.065 * dt;
     scroll.far += speed * 0.13 * dt;
-    scroll.landmarks += speed * 0.185 * dt;
+    scroll.landmarks += speed * 0.21 * dt;
     scroll.hills += speed * 0.22 * dt;
     scroll.near += speed * 0.30 * dt;
     scroll.bush += speed * 0.48 * dt;
@@ -2016,48 +3859,12 @@
       for (let i = 0; i < city.landmarks.length; i++) {
         const lm = city.landmarks[i];
         const cx = ox + lm.x;
-        if (cx < -110 || cx > VIEW_W + 110) continue;
+        if (cx < -150 || cx > VIEW_W + 150) continue;
         ctx.save();
         lm.draw(cx, GROUND_Y + 2, pal);
         ctx.restore();
       }
     }
-
-    // Travel-poster style name tags above each landmark
-    ctx.save();
-    ctx.font = '700 10.5px "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Trebuchet MS", sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    for (let pass = 0; pass < 2; pass++) {
-      const ox = shift + pass * city.lmWidth;
-      for (let i = 0; i < city.landmarks.length; i++) {
-        const lm = city.landmarks[i];
-        const cx = ox + lm.x;
-        if (cx < -100 || cx > VIEW_W + 100) continue;
-        const tw = ctx.measureText(lm.label).width;
-        const pw = Math.max(46, tw + 16);
-        const ph = 19;
-        const py = GROUND_Y + 2 - lm.h - 24;
-
-        ctx.strokeStyle = pal.labelLine;
-        ctx.lineWidth = 1.3;
-        ctx.beginPath();
-        ctx.moveTo(cx, py + ph / 2);
-        ctx.lineTo(cx, py + ph / 2 + 7);
-        ctx.stroke();
-
-        roundRectPath(cx - pw / 2, py - ph / 2, pw, ph, ph / 2);
-        ctx.fillStyle = pal.labelBg;
-        ctx.fill();
-        ctx.lineWidth = 1.2;
-        ctx.strokeStyle = pal.labelLine;
-        ctx.stroke();
-
-        ctx.fillStyle = pal.labelText;
-        ctx.fillText(lm.label, cx, py + 0.6);
-      }
-    }
-    ctx.restore();
   }
 
   function drawBackground() {
@@ -2081,10 +3888,12 @@
     }
 
     // Layered pastel skyline, city landmarks, hills, and hedge
-    drawSkyline(skylineFar, scroll.far, GROUND_Y + 2, city.far.body, city.far.win, city.far.lit);
+    const farLayer = city.town ? skylineTownFar : skylineFar;
+    const nearLayer = city.town ? skylineTownNear : skylineNear;
+    drawSkyline(farLayer, scroll.far, GROUND_Y + 2, city.far.body, city.far.win, city.far.lit);
     drawLandmarks(city);
     drawHills(scroll.hills, city.hill1, 620, 15);
-    drawSkyline(skylineNear, scroll.near, GROUND_Y + 2, city.near.body, city.near.win, city.near.lit);
+    drawSkyline(nearLayer, scroll.near, GROUND_Y + 2, city.near.body, city.near.win, city.near.lit);
     drawHills(scroll.hills * 1.35 + 92, city.hill2, 641, 8);
     drawBushes(scroll.bush, city.bush);
   }
@@ -2406,18 +4215,18 @@
     ctx.globalAlpha = alpha;
     ctx.translate(VIEW_W / 2, 118);
     ctx.scale(scale, scale);
-    const w = 112, h = 25;
+    const w = 96, h = 25;
     roundRectPath(-w / 2, -h / 2, w, h, 12.5);
     ctx.fillStyle = '#ffd23f';
     ctx.fill();
     ctx.lineWidth = 3;
     ctx.strokeStyle = '#133c47';
     ctx.stroke();
-    ctx.font = '900 12px "Arial Black", "Segoe UI", sans-serif';
+    ctx.font = '900 12.5px "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillStyle = '#173b43';
-    ctx.fillText('NEW BEST!', 0, 1.2);
+    ctx.fillText('新纪录！', 0, 1.2);
     ctx.restore();
   }
 
