@@ -1,0 +1,31 @@
+{
+  "description": "拍翅小鸟 - 微信小游戏（个人主体 / 纯单机）",
+  "compileType": "game",
+  "appid": "touristappid",
+  "projectname": "pangchi-bird",
+  "libVersion": "3.4.0",
+  "setting": {
+    "es6": true,
+    "enhance": true,
+    "postcss": false,
+    "minified": true,
+    "urlCheck": false,
+    "coverView": true,
+    "nodeModules": false,
+    "autoAudits": false,
+    "uploadWithSourceMap": true,
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    }
+  },
+  "packOptions": {
+    "ignore": []
+  },
+  "condition": {},
+  "editorSetting": {
+    "tabIndent": "insertSpaces",
+    "tabSize": 2
+  }
+}

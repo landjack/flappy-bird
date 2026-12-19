@@ -1,0 +1,11 @@
+# 本地工具与截图缓存，不纳入备份
+.workbuddy/
+
+# 工作区其他作品
+pelican_bike.*
+*.miora
+
+# 系统/依赖噪音
+node_modules/
+.DS_Store
+Thumbs.db
